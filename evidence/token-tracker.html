@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- draft: keep out of search engines until launch -->
+<title>Token Tracker: the evaluation — Jon Serrano</title>
+<meta name="description" content="How I measured about 40% fewer AI tokens: the method, every result, the attempt that failed, the blind review, and the number I corrected.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bar">
+  <a href="../#record">the full log</a>
+  <span><span class="long">Evidence · </span><b>Token Tracker</b></span>
+</div>
+
+<main class="wrap">
+
+<header class="hero">
+  <p class="line">jon_serrano <span>//</span> evidence <span>//</span> token tracker</p>
+  <h1>The evaluation behind the 40%.</h1>
+  <p class="bridge">The <a href="../#record">full log</a> tells the story. This page is the record: the method, every result, what failed, and what I corrected.</p>
+  <nav class="cmds"><a href="#method">method</a><a href="#results">results</a><a href="#first-attempt">the failure</a><a href="#review">blind review</a><a href="#correction">correction</a><a href="#code">code</a><a href="#limits">limits</a></nav>
+  <div class="shows">
+    <p class="k">What this shows an employer</p>
+    <p>I set the bar before running anything, kept the attempt that missed it, had the work graded by a separate AI reviewer that couldn't see what it cost, and corrected my own number when I found an error.</p>
+  </div>
+</header>
+
+<!-- METHOD -->
+<section class="entry" id="method">
+  <div class="stamp"><b>PART 01</b>Method<br>Nov 20–21, 2026</div>
+  <div>
+    <h2>Same task, same check, with and without my method.</h2>
+    <p class="lede">Token Tracker is a runner for AI coding work. It gives the AI one written task at a time, runs a fixed check when the AI finishes, and records the tokens the session used.</p>
+    <p>To test it, I ran real test-writing tasks from Exocorder, an Android app I'm developing, two ways: through the runner, and as a plain AI session with none of it. The plain session is the control.</p>
+    <ul class="plain">
+      <li><b>The bar came first.</b> At least 50% fewer tokens than the control, passing the same check.</li>
+      <li><b>All of it ran in throwaway copies of the project.</b> The real project was confirmed unchanged afterward.</li>
+      <li><b>The check decides.</b> A run passes only if the task's check exits with 0.</li>
+      <li><b>Tokens come from the session's own usage report:</b> input, output, and newly written context, added together.</li>
+      <li><b>Tasks, prompts and checks were fixed before the first run.</b></li>
+    </ul>
+    <details class="more"><summary>The setup, exactly</summary>
+      <ul class="plain">
+        <li>Claude Code 2.1.322 on a subscription login, with the model pinned to Claude Fable 5.2 and no fallback. The runner stops a session that reports a different model.</li>
+        <li>The tool records the effort settings as <code>xhigh</code> (extra-high), used for the control and my first method, and <code>high</code>, used for the later setups. The tool also has a <code>max</code> setting above <code>xhigh</code>; these tests did not use it.</li>
+        <li>One worker at a time, a 30-minute timeout and a $15 budget cap per run.</li>
+        <li>Three tasks were used for the comparisons, and five for the tests of how well decisions carry from one task to the next.</li>
+        <li>Cached re-reads are recorded on every run but are not part of the headline count.</li>
+      </ul>
+    </details>
+    <details class="more"><summary>What a task looks like</summary>
+      <p>Each task is a written work order with the fields below. The runner refuses to start if a required field is missing or if the check doesn't name an exact command.</p>
+<pre class="tpl">Work order:        Date:        Size: (small or normal)
+Task.
+Why. (optional)
+Read first.
+May change.
+Must not change.
+Check. (the exact command; exit 0 is the only pass)
+Out of scope.
+Stop and ask if.
+When done.</pre>
+    </details>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="entry" id="results">
+  <div class="stamp"><b>PART 02</b>Results<br>3 tasks<span class="tag">every run here passed its check</span></div>
+  <div>
+    <h2>Every result, including the ones that missed.</h2>
+    <p>Total tokens to finish the same three tasks. Lower is better.</p>
+    <div class="scroll">
+    <table class="data">
+      <tr><th>Setup</th><th>Tokens</th><th>Against the control</th></tr>
+      <tr><td>Plain session, extra-high effort (the control)</td><td class="n">538,308</td><td class="n r">—</td></tr>
+      <tr class="miss"><td>My first method</td><td class="n">493,822</td><td><span class="n r">8.3% fewer</span><br>missed the 50% bar</td></tr>
+      <tr><td>Improved context</td><td class="n">409,023</td><td><span class="n r">24.0% fewer</span></td></tr>
+      <tr><td>Plain session, high effort</td><td class="n">369,221</td><td><span class="n r">31.4% fewer</span><br>the setting alone</td></tr>
+      <tr><td>Lean setup</td><td class="n">262,898</td><td><span class="n r">51.2% fewer</span><br>thinner tests</td></tr>
+      <tr class="now"><td>Today's setup (average of 2 runs)</td><td class="n">319,394</td><td><span class="n r">40.7% fewer</span><br>quality restored</td></tr>
+    </table>
+    </div>
+    <p class="foot">Lean setup: my method, a filter on what the AI is shown, short-output rules, <code>high</code> effort. Today's setup adds coverage rules.</p>
+
+    <details class="more"><summary>Per task</summary>
+      <div class="scroll">
+      <table class="data wide">
+        <tr><th>Setup</th><th>Task 1</th><th>Task 2</th><th>Task 3</th><th>Total</th></tr>
+        <tr><td>Control</td><td class="n">210,625</td><td class="n">101,802</td><td class="n">225,881</td><td class="n">538,308</td></tr>
+        <tr><td>First method</td><td class="n">179,275</td><td class="n">107,055</td><td class="n">207,492</td><td class="n">493,822</td></tr>
+        <tr><td>Improved context</td><td class="n">164,665</td><td class="n">95,046</td><td class="n">149,312</td><td class="n">409,023</td></tr>
+        <tr><td>Plain, <code>high</code></td><td class="n">180,638</td><td class="n">62,076</td><td class="n">126,507</td><td class="n">369,221</td></tr>
+        <tr><td>Lean setup</td><td class="n">96,753</td><td class="n">57,328</td><td class="n">108,817</td><td class="n">262,898</td></tr>
+        <tr><td>Today, round 1</td><td class="n">115,714</td><td class="n">60,897</td><td class="n">160,195</td><td class="n">336,806</td></tr>
+        <tr><td>Today, round 2</td><td class="n">118,199</td><td class="n">63,852</td><td class="n">119,930</td><td class="n">301,981</td></tr>
+      </table>
+      </div>
+      <p class="foot">Round 1 is 37.4% fewer than the control and round 2 is 43.9% fewer. Their average, 319,394, is the 40.7%.</p>
+    </details>
+
+    <details class="more"><summary>What moved the number</summary>
+      <ul class="plain">
+        <li><b>The effort setting was the biggest lever.</b> A plain session at <code>high</code> used 31.4% fewer tokens than the same session at <code>xhigh</code>, with no method at all.</li>
+        <li><b>At the same effort, today's setup adds about 13%:</b> 319,394 against 369,221.</li>
+        <li><b>Even 51.2% was not a clean pass.</b> Two of the three tasks met the 50% bar, so I recorded the lean result as partial.</li>
+        <li><b>A lower effort setting saved slightly more on paper,</b> but wrote clearly weaker tests on one task. I didn't adopt it.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- FIRST ATTEMPT -->
+<section class="entry" id="first-attempt">
+  <div class="stamp"><b>PART 03</b>First attempt<br>Nov 20, 2026<span class="tag fail">0 of 3 met the bar</span></div>
+  <div>
+    <h2>The first attempt missed, and I kept the record.</h2>
+    <p class="lede">The bar was 50%. My first method saved 8.3%, and on one task it used more tokens than the control.</p>
+    <div class="scroll">
+    <table class="data">
+      <tr><th>Task</th><th>Control</th><th>First method</th><th>Saving</th></tr>
+      <tr><td>1</td><td class="n">210,625</td><td class="n">179,275</td><td class="n">14.9%</td></tr>
+      <tr class="miss"><td>2</td><td class="n">101,802</td><td class="n">107,055</td><td class="n r">−5.2%</td></tr>
+      <tr><td>3</td><td class="n">225,881</td><td class="n">207,492</td><td class="n">8.1%</td></tr>
+      <tr class="total"><td>Total</td><td class="n">538,308</td><td class="n">493,822</td><td class="n">8.3%</td></tr>
+    </table>
+    </div>
+    <p>Both sides passed every check. The result was recorded as a fail, because the bar was about tokens.</p>
+
+    <h3>Why it missed, from the session records</h3>
+    <ul class="plain">
+      <li><b>The AI barely used the code map I gave it:</b> zero or one lookup per run. It searched the code by hand, the same as the control.</li>
+      <li><b>Reading code was the cost.</b> On both sides, 73–79% of the tokens were newly read context, mostly files.</li>
+      <li><b>A plain prompt already did most of the job.</b> Naming the files and the check gave the control most of what my task format gave the method.</li>
+    </ul>
+
+    <h3>What I changed next</h3>
+    <p>If the AI won't look things up, hand it what it needs. The runner now uses the code map itself, before the session starts, to pack the exact code a task needs. That brought the saving to 24.0%. Still a miss: none of the three tasks reached 50%.</p>
+
+    <details class="more"><summary>A second thing failed: the handoff note</summary>
+      <p>Each session rewrites a short note for the next one. In the first five-task sequence, one rewrite dropped a recorded lesson (a command the tool refuses), and the next session hit the same refusal three times. I marked that test not passed.</p>
+      <p>The runner now puts back any decision or known problem that a rewrite drops without saying why. On the rerun, the settled decisions carried through all five tasks, with one gap: a refused command went unrecorded, and the next task repeated it. So the runner now also writes refused commands into the note itself. A follow-up pair of runs showed one refusal recorded, restored after a rewrite dropped it, and not repeated. That is one pair, so it is consistent with the fix, not proof of it.</p>
+    </details>
+    <details class="more"><summary>A detail the first fix uncovered</summary>
+      <p>Where the packed code sits in the request mattered. The tool makes a small side request of its own, and that request reads the main prompt. In a probe, it read about 22,000 tokens with the code in the main prompt and about 1,700 with the code in the system prompt, so the runner uses the system prompt. Counting the side request on both sides, the 24.0% is 22.9%.</p>
+    </details>
+  </div>
+</section>
+
+<!-- BLIND REVIEW -->
+<section class="entry" id="review">
+  <div class="stamp"><b>PART 04</b>Blind review<br>quality before cost</div>
+  <div>
+    <h2>Graded by a reviewer that couldn't see the cost.</h2>
+    <p class="lede">Passing the check is the floor, not the verdict. A separate AI reviewer graded each result against its task. It didn't know which setup produced each result, and it saw no token counts.</p>
+    <p>The lean setup reached 51.2%. The review showed what that cost: across a five-task sequence it wrote less thorough tests than my first method at the higher effort on four of five tasks. Every file still passed.</p>
+    <p>So I added coverage rules: list every case the task names, write at least one test for each, and pin the exact reason for every rejection. On the three tasks I tested them on, they cost about 20% more tokens and closed the gap on two tasks and partly on the third. I made them the default. That costs more tokens: today's figure is 40.7%, not 51.2%. It was the right trade.</p>
+
+    <details class="more"><summary>Today's setup, two rounds</summary>
+      <div class="scroll">
+      <table class="data">
+        <tr><th>Task</th><th>Round 1</th><th>Round 2</th><th>Run-to-run spread</th></tr>
+        <tr><td>1</td><td class="n">115,714</td><td class="n">118,199</td><td class="n">2.1%</td></tr>
+        <tr><td>2</td><td class="n">60,897</td><td class="n">63,852</td><td class="n">4.7%</td></tr>
+        <tr class="miss"><td>3</td><td class="n">160,195</td><td class="n">119,930</td><td class="n r">28.7%</td></tr>
+        <tr class="total"><td>Total</td><td class="n">336,806</td><td class="n">301,981</td><td class="n">—</td></tr>
+      </table>
+      </div>
+      <p>Six runs, six passed. A fresh blind AI reviewer graded each round against the lean setup's files and the control's files. Today's setup wrote the most thorough tests on two of three tasks in round 1 and on one of three in round 2. It never ranked last. On one task the control stayed ahead both times.</p>
+      <p>One task varied by 29% between its two runs. That is why the figure is an average, and why I say "about 40%."</p>
+      <p>Besides the coverage rules, two small things differed from the lean setup's runs: a one-line marker added to the context, and a standing instruction file that had grown by about 210 words.</p>
+    </details>
+
+    <details class="more"><summary>Invalid runs and lapses, kept on the record</summary>
+      <p><b>Two invalid runs.</b> In round 1, the fresh copies were missing a local settings file that is deliberately kept out of version control. One task didn't need it. On the second, the check failed. On the third, the run passed only after the AI created the file itself, which was outside what it was allowed to change. Those two runs were not comparable. Both were kept, labelled, and rerun in new copies.</p>
+      <p><b>Two lapses.</b> Twice, token counts were seen on the operator's side before a review: once on an early comparison, and once while diagnosing the failed run above. The reviewer stayed blind both times.</p>
+      <p><b>One AI reviewer per round.</b></p>
+    </details>
+  </div>
+</section>
+
+<!-- CORRECTION -->
+<section class="entry" id="correction">
+  <div class="stamp"><b>PART 05</b>Correction<br>Nov 20, 2026</div>
+  <div>
+    <h2>An early number was wrong. I corrected it.</h2>
+    <div class="corrections">
+      <p class="big"><s>58%</s> 42%</p>
+      <p>An early result for <code>high</code> effort read 58%. Two sets of runs had sent the AI an identical block of context close together, so the later runs read it from a cache instead of paying to write it. The control runs paid in full. That made the method look cheaper than it was.</p>
+      <p>Corrected, the figure is 42%. That number is an estimate: it adds the cached tokens back.</p>
+    </div>
+    <p>The fix went into the runner. Every run's context now carries its own run ID, so no two runs can share a cache. The lean setup's 51.2% was measured after that fix, with no adjustment. The original 58% stays in the record next to the correction.</p>
+  </div>
+</section>
+
+<!-- CODE -->
+<section class="entry" id="code">
+  <div class="stamp"><b>PART 06</b>Code excerpts<br>Python</div>
+  <div>
+    <h2>Three short excerpts from the runner.</h2>
+    <p>The runner is about 2,000 lines of Python with 75 offline tests. AI wrote the code. I set the rules it carries out, and these three are the ones this page depends on.</p>
+    <p class="foot">Abridged: <code># ...</code> marks lines left out, indentation is adjusted, and one long comment is shortened. Nothing else is changed.</p>
+
+    <h3>1. One run: the session, then the check</h3>
+    <p>The AI's own report that it finished is not used. The check's exit code is the result, and the token count is taken from the session's usage report.</p>
+<pre><code><span class="f"># tt2/cli.py</span>w = lifecycle.run_worker(cmd, cwd, env, rdir / "stream.jsonl", cfg.timeout_minutes * 60, sid)
+<span class="c"># ...</span>
+if w.status == "finished":
+    <span class="c"># ...</span>
+    result, check_exit = lifecycle.run_check(wo.check_command, cwd, env, cfg.timeout_minutes * 60,
+                                             rdir / "check.txt")
+    notes.append(f"check exit={check_exit if check_exit is not None else 'timeout'}")
+elif w.status in ("timeout", "interrupted"):
+    result = "interrupted"; notes.append("check not run")
+else:
+    result = "fail"; notes.append("check not run")
+<span class="c"># ...</span>
+usage = ev.get("usage") if w.status == "finished" else None
+tokens = runlog.headline_tokens(usage)
+<span class="c"># ...</span>
+runlog.append(cfg.runlog, line, run_id)
+
+<span class="f"># tt2/lifecycle.py</span>def run_check(command: str, cwd: Path, env: dict, timeout_s: float, out_path: Path) -&gt; tuple[str, int | None]:
+    """Return ('pass'|'fail'|'interrupted', exit code). Exit 0 is the only pass."""
+    <span class="c"># ...</span>
+    return ("pass" if r.returncode == 0 else "fail"), r.returncode</code></pre>
+
+    <h3>2. Access rules</h3>
+    <p>The AI can read, search and edit files. The only shell commands it may run are the task's exact check and three code-map lookups. The tool refuses any other command, and the runner writes each refused command into the handoff note so the next session doesn't try it again.</p>
+<pre><code><span class="f"># tt2/launch.py</span>def allowed_tools(wo: WorkOrder, cfg: Config, control: bool = False) -&gt; str:
+    tools = ["Read", "Edit", "Write", "Glob", "Grep", f"Bash({wo.check_command})"]
+    if not control and not wo.small:  <span class="c"># S-8 control A and small tasks: no map tools</span>
+        g = str(cfg.graphify_command)
+        tools += [f"Bash({g} query:*)", f"Bash({g} explain:*)", f"Bash({g} path:*)"]
+    return ",".join(tools)</code></pre>
+    <p class="muted">A limit worth stating: which files the AI may change is an instruction in the work order, not a hard block. The runner records the files each run changed.</p>
+
+    <h3>3. The fix from the correction</h3>
+    <p>The run ID goes into the first line of the context, so two runs can never present the same text to the cache.</p>
+<pre><code><span class="f"># tt2/cli.py</span>if pk is not None:
+    <span class="c"># The run id makes every run's packet prefix unique, so no run reuses another run's prompt cache.</span>
+    <span class="c"># (Effort test, Nov 20: identical packets within the cache lifetime hid ~29k tokens of cache writes.)</span>
+    (rdir / "packet.txt").write_text(f"=== {'Text' if wo.small else 'Code'} packet (tt2 run {run_id}) ===\n"
+                                     + pk.text + "\n\n" + projects.WORKER_MARKER + "\n")</code></pre>
+    <p class="fine">Excerpts © 2026 Jon Serrano.</p>
+  </div>
+</section>
+
+<!-- LIMITS -->
+<section class="entry" id="limits">
+  <div class="stamp"><b>PART 07</b>Limits</div>
+  <div>
+    <h2>What this doesn't show.</h2>
+    <ul class="plain">
+      <li><b>Tokens, not dollars.</b> The work ran on a subscription.</li>
+      <li><b>A small sample.</b> Three test-writing tasks from one project. Today's setup ran twice per task; the control ran once.</li>
+      <li><b>Runs vary.</b> One task moved 29% between two runs. Two runs are not enough to pin it down.</li>
+      <li><b>Most of the saving is a setting.</b> At the same effort, my method adds about 13%.</li>
+      <li><b>One AI reviewer per round.</b></li>
+      <li><b>AI wrote the code.</b> My part was the problem, the rules, the tests, and deciding what to keep.</li>
+    </ul>
+    <p class="limits"><b>What is not on this page.</b> The session recordings, the prompts and the tests the AI wrote stay private, because they contain the app's source. App identifiers and file paths are left out. Every number is unchanged. The complete write-ups and the runner's source are in a private repository; ask, and I'll walk you through them.</p>
+    <div class="links"><a href="../#record">back to the full log</a><a href="how-i-work.html">how I work</a></div>
+  </div>
+</section>
+
+<footer class="entry" id="contact">
+  <div class="stamp"><b>END OF PAGE</b>status: available<br>Queens, New York · remote</div>
+  <div>
+    <p class="contact"><a href="mailto:jserrano1130@gmail.com">jserrano1130@gmail.com</a><a href="tel:+19297200186">929-720-0186</a><a href="https://github.com/JonBold11">github</a></p>
+  </div>
+</footer>
+</main>
+</body>
+</html>

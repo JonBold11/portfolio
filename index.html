@@ -78,7 +78,7 @@ p{margin:0 0 1rem}
 
 /* chart */
 .chart{margin:2.4rem 0 1rem;padding:1.6rem 1.4rem 1.2rem;background:var(--paper-2);border:1px solid var(--rule);border-radius:3px;position:relative}
-.chart .ttl{font:500 .75rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);margin-bottom:1.4rem}
+.chart .ttl{font:500 .75rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);margin-bottom:2.4rem}
 .rows{position:relative}
 .row{display:grid;grid-template-columns:minmax(0,13rem) 1fr;gap:1rem;align-items:center;margin-bottom:2px;padding:.45rem 0;position:relative;cursor:default}
 .row .lbl{font-size:.86rem;line-height:1.3;color:var(--ink-2)}
@@ -174,12 +174,12 @@ footer.entry{padding-bottom:6rem}
   <h1>The long version.</h1>
   <p class="bridge">The <a href="https://jonbold11.github.io/portfolio-visual/">one-page summary</a> makes the claims. This page shows how I got there.<span class="cursor"></span></p>
   <nav class="cmds"><a href="#record">token tracker</a><a href="#delivered">the automation</a><a href="#watch">the watch</a><a href="#sops">my SOPs</a><a href="#service">service</a></nav>
-  <p class="skip">Just want the evidence?<br><a href="https://github.com/JonBold11/token-tracker-evidence">the full evaluation</a> <a href="https://github.com/JonBold11/token-tracker-evidence/tree/main/source">the source code</a> <a href="https://github.com/JonBold11/how-i-work">my SOPs</a></p>
+  <p class="skip">Just want the evidence?<br><a href="evidence/token-tracker.html">the evaluation</a> <a href="evidence/token-tracker.html#code">code excerpts</a> <a href="evidence/how-i-work.html">my SOPs</a></p>
 </header>
 
 <!-- CASE STUDY -->
 <section class="entry" id="record" data-read>
-  <div class="stamp"><b>ENTRY 01</b>Token Tracker<br>Nov 19–21, 2026<span class="tag">6 runs · 6 pass</span></div>
+  <div class="stamp"><b>ENTRY 01</b>Token Tracker<br>Nov 20–21, 2026<span class="tag">6 runs · 6 pass</span></div>
   <div>
     <h2>How I measured the 40%.</h2>
     <p class="lede">While building Exocorder, an Android app I'm developing, my AI usage grew faster than I could sustain. I didn't want to guess at the cause, so I set out to measure it.</p>
@@ -197,7 +197,7 @@ footer.entry{padding-bottom:6rem}
       <div class="foot">Dashed line: my 50% goal. Orange: the setup I use today.</div>
       <details class="table"><summary>View as a table</summary>
         <table><tr><th>Setup</th><th>Tokens</th><th>vs plain session</th></tr>
-        <tr><td>Plain session, maximum effort</td><td>538,308</td><td>—</td></tr>
+        <tr><td>Plain session, extra-high effort</td><td>538,308</td><td>—</td></tr>
         <tr><td>My first method</td><td>493,822</td><td>8.3% fewer</td></tr>
         <tr><td>Plain session, high effort</td><td>369,221</td><td>31.4% fewer</td></tr>
         <tr><td>Lean setup</td><td>262,898</td><td>51.2% fewer, thinner tests</td></tr>
@@ -209,21 +209,22 @@ footer.entry{padding-bottom:6rem}
     <p>The biggest lever turned out to be a setting: how hard the model "thinks." Lowering it, filtering what the AI is shown, and keeping its output short brought a lean version to about half the tokens.</p>
 
     <h3>Why I gave some of that back</h3>
-    <p>A separate reviewer graded the AI's work without knowing which setup produced it or what it cost. The lean version was writing thinner tests. I added rules that require full coverage and made them the default. That costs more tokens, and it was the right trade. Today's setup ranked most thorough on two of three tasks in the first round.</p>
+    <p>A separate AI reviewer graded the work without knowing which setup produced it or what it cost. The lean version was writing thinner tests. I added rules that require full coverage and made them the default. That costs more tokens, and it was the right trade. Today's setup ranked most thorough on two of three tasks in the first round.</p>
 
     <p class="limits"><b>What this doesn't show.</b> These are tokens, not dollars; I use a subscription. It's a small sample: three real tasks, run twice each, and one task varied a lot between runs. Most of the saving comes from the effort setting; my method adds about 13% on top. AI wrote the code. My part was the problem, the rules, the tests, and deciding what to keep.</p>
 
-    <div class="links"><a href="https://github.com/JonBold11/token-tracker-evidence">the full evaluation</a><a href="https://github.com/JonBold11/token-tracker-evidence/tree/main/source">the source code</a></div>
+    <div class="links"><a href="evidence/token-tracker.html">the evaluation</a><a href="evidence/token-tracker.html#code">code excerpts</a></div>
   </div>
 </section>
 
 <!-- DELIVERED -->
 <section class="entry" id="delivered" data-read>
-  <div class="stamp"><b>ENTRY 02</b>Built for someone else<br><span class="pending">year pending</span></div>
+  <div class="stamp"><b>ENTRY 02</b>Built for someone else<br>2024 <span class="tag">used 7–8 months</span></div>
   <div>
     <h2>Built it, handed it over, and she outgrew it.</h2>
-    <p>I built a social media marketing workflow in Make for a friend: she wrote one post, and the automation adapted it and published it across several platforms. I built it step by step with AI guiding me, before AI could connect to Make directly. She used it for <span class="pending">how long</span>, and it saved her <span class="pending">time saved</span>. It became her way into AI. She has since moved past it and builds with AI on her own.</p>
-    <blockquote><span class="pending">her quote, two or three sentences</span><cite>— <span class="pending">name or "a friend"</span></cite></blockquote>
+    <p>I built a social media marketing workflow in Make for a friend: she wrote one post, and the automation adapted it and published it across several platforms. I built it step by step with AI guiding me, before AI could connect to Make directly. It started as a TikTok automation, and we spent about a week adapting it for the other platforms. She used it for seven or eight months, and along the way I taught her how to use AI on her own. She eventually outgrew the workflow.</p>
+    <blockquote>Jon built me a TikTok automation, and we spent about a week adapting it for other platforms. I used it for seven or eight months, and along the way he taught me how to use AI on my own. I eventually outgrew the workflow, but it helped me get started. Now I run a social media marketing agency and manage several mortgage broker accounts, and even helped UWM create their two-day, in-person AI course for loan officers.<cite>— P. Pointer, runs a social media marketing agency</cite></blockquote>
+    <p class="limits"><b>What this shows.</b> I build for handoff: she used it for months, learned to use AI herself, and moved past what I built. <b>What it doesn't show.</b> I don't have a measured figure for the time it saved her, so I'm not claiming one.</p>
   </div>
 </section>
 
@@ -266,7 +267,7 @@ footer.entry{padding-bottom:6rem}
       <li><b>Write it down.</b> Decisions, procedures and handoff notes, so someone else can pick it up without me.</li>
       <li><b>Improve from evidence.</b> Change the method only when the record shows it should change.</li>
     </ol>
-    <p style="margin-top:2.4rem">The full guide is public: <a href="https://github.com/JonBold11/how-i-work">How I Work</a>, the operating documents and templates behind these eight lines.</p>
+    <p style="margin-top:2.4rem">The longer version: <a href="evidence/how-i-work.html">How I Work</a>, these eight lines expanded.</p>
 
     <div class="corrections story">
       <h3>I give you an honest account, including my mistakes.</h3>
@@ -348,10 +349,10 @@ footer.entry{padding-bottom:6rem}
 <script>
 // chart
 const data=[
-  {l:"Plain AI session, maximum effort",v:538308,d:"The control. 1 run per task."},
+  {l:"Plain AI session, extra-high effort",v:538308,d:"The control. 1 run per task."},
   {l:"My first method",v:493822,d:"8.3% fewer. Missed the 50% goal."},
   {l:"Plain session, high effort",v:369221,d:"31.4% fewer. The setting alone."},
-  {l:"Lean setup",v:262898,d:"51.2% fewer, but the blind reviewer found thinner tests."},
+  {l:"Lean setup",v:262898,d:"51.2% fewer, but the blind AI reviewer found thinner tests."},
   {l:"Today's setup",v:319394,d:"40.7% fewer. Average of 2 runs. Tests as thorough or more on 2 of 3 tasks.",now:1}
 ];
 const SCALE=80; // longest bar uses 80% of the track, leaving room for its label
