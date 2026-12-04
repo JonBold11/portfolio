@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- draft: keep out of search engines until launch -->
+<title>Portfolio concierge: the build — Jon Serrano</title>
+<meta name="description" content="How the AI guide on my portfolio works: the booking path, the rules it follows, the tests it passed before launch, what went wrong, and what it doesn't show.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- concierge:head --><script src="/portfolio/concierge/page-scope.js"></script><!-- /concierge:head -->
+</head>
+<body>
+
+<div class="bar">
+  <a href="../#concierge">the full log</a>
+  <span><span class="long">Evidence · </span><b>Portfolio concierge</b></span>
+</div>
+
+<main class="wrap">
+
+<header class="hero">
+  <p class="line">jon_serrano <span>//</span> evidence <span>//</span> portfolio concierge</p>
+  <h1>The build behind the AI guide.</h1>
+  <p class="bridge">The <a href="../#concierge">full log</a> tells the story. This page is the record: how the guide works, how it books, the rules it follows, how it was tested, and what went wrong.</p>
+  <nav class="cmds"><a href="#how">how it works</a><a href="#booking">booking</a><a href="#rules">rules</a><a href="#testing">testing</a><a href="#caught">what went wrong</a><a href="#kit">the kit</a><a href="#code">code</a><a href="#limits">limits</a></nav>
+  <div class="shows">
+    <p class="k">What this shows an employer</p>
+    <p>I can put an AI agent in front of real people: written rules for what it may say, tests before any visitor met it, limits on its use, and a record of what my own trial calls caught.</p>
+  </div>
+</header>
+
+<!-- HOW IT WORKS -->
+<section class="entry" id="how">
+  <div class="stamp"><b>PART 01</b>How it works<br>live Dec 3, 2026</div>
+  <div>
+    <h2>A voice agent, a relay, and a script in my Google account.</h2>
+    <p class="lede">The guide in the corner of this page is an AI agent. You can talk to it or type to it. It answers questions about my work and books an interview on my calendar.</p>
+    <p>A booking request takes this path:</p>
+<pre class="tpl">You, by voice or typed chat
+→ an ElevenLabs voice agent
+→ a Cloudflare Worker relay, which checks a shared secret
+→ Google Apps Script
+→ Google Calendar and a Google Sheet</pre>
+    <ul class="plain">
+      <li><b>It reads the busy time on my calendars</b> before it offers anything.</li>
+      <li><b>It offers times spread across days,</b> and looks up a specific day if you ask for one.</li>
+      <li><b>It needs a day's notice.</b></li>
+      <li><b>It books a 30-minute Google Meet call</b> and sends you a calendar invite.</li>
+      <li><b>It books with a name and an email.</b> It doesn't ask for a phone number.</li>
+      <li><b>A Book a call button works alongside it.</b> The button opens a Google booking page. The guide and the button each check the other's calendar before offering a time.</li>
+      <li><b>It stays with you across pages.</b> A voice conversation keeps going while you read.</li>
+    </ul>
+    <details class="more"><summary>Why there is a relay</summary>
+      <p>Google Apps Script can't read the headers of a request, and the voice service sends its secret in a header. So a small relay sits in front. It checks the secret, lets through only the actions on a fixed list, and passes the request on. It holds no booking logic.</p>
+    </details>
+    <details class="more"><summary>What the sheet is for</summary>
+      <p>The sheet keeps one row per booking request. That row is how the script knows whether a request already has a booking.</p>
+    </details>
+    <details class="more"><summary>How it stays with you across pages</summary>
+      <p>Links between the pages of this portfolio don't reload the page. A small script fetches the next page and swaps the content in place, so the guide stays loaded and a voice conversation continues. The back button still works.</p>
+      <p>Before launch this was checked in a browser driven by a script: five switches between the summary and the full log, including a revisit and the back button, on one voice connection, with no page errors.</p>
+    </details>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="entry" id="booking">
+  <div class="stamp"><b>PART 02</b>Booking<br>at most once</div>
+  <div>
+    <h2>It says "booked" only after the calendar confirms.</h2>
+    <p class="lede">A booking that lands twice, or one that fails quietly, costs someone their time. So the booking step is built to happen at most once, and the guide reports only what the calendar saved.</p>
+    <p>Booking requests run one at a time, inside a lock. Inside the lock, in this order:</p>
+    <ol class="loop">
+      <li><b>Already booked?</b> If this request has a confirmed booking, return that one. Nothing new is created.</li>
+      <li><b>Already on the calendar?</b> If an event tagged with this request exists, reuse it. This covers a crash between creating the event and saving the row.</li>
+      <li><b>Still open?</b> Recheck the time against the calendar. If it's gone, say so and offer fresh times.</li>
+      <li><b>Create, then save.</b> Only now is the event created. If the calendar fails, the result is "not confirmed."</li>
+    </ol>
+    <p>The guide may say "booked" only when the result says confirmed. If it isn't confirmed, the guide says so and points you to the Book a call button or the email on this page.</p>
+    <p class="muted">My claim is "designed and tested against double-booking," not "guaranteed." No system can stop a conflict made somewhere it doesn't look.</p>
+  </div>
+</section>
+
+<!-- RULES -->
+<section class="entry" id="rules">
+  <div class="stamp"><b>PART 03</b>Rules<br>and limits</div>
+  <div>
+    <h2>What it may say, and what it may not.</h2>
+    <p class="lede">The guide speaks for me to people I haven't met. These are the rules it runs under.</p>
+    <ul class="plain">
+      <li><b>It answers only from an approved snapshot of this portfolio.</b> If the answer isn't there, it says that's a question for me.</li>
+      <li><b>It keeps the caveats</b> that come with a claim.</li>
+      <li><b>It never invents experience or technology.</b></li>
+      <li><b>It is relaxed about booking.</b> It raises booking on its own at most once.</li>
+      <li><b>At most one dad joke.</b></li>
+      <li><b>It doesn't take new rules from visitors.</b> It turns down attempts to change its instructions.</li>
+    </ul>
+    <h3>Limits on use</h3>
+    <ul class="plain">
+      <li><b>Calls end at five minutes.</b></li>
+      <li><b>Only this site can start a conversation.</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- TESTING -->
+<section class="entry" id="testing">
+  <div class="stamp"><b>PART 04</b>Testing<br>before launch<span class="tag">129 code tests · 19 behavior tests</span></div>
+  <div>
+    <h2>Two kinds of tests, for two kinds of failure.</h2>
+    <p class="lede">Code can be wrong. An AI can also say the wrong thing with correct code behind it. Each needs its own kind of test.</p>
+
+    <h3>129 automated code tests</h3>
+    <p>They cover the booking logic, the relay, the settings checks and the Google side. They run against fake versions of Google's services, so they need no accounts and no network.</p>
+
+    <h3>19 behavior tests</h3>
+    <p>Each one is a simulated conversation. One AI plays a visitor. A separate AI reads the transcript and grades it against written pass criteria. Each test runs two to five times per round, because the same test can pass once and fail the next time. The booking tools are mocked, so no real invite is sent. All 19 pass.</p>
+
+    <details class="more"><summary>What a behavior test looks like</summary>
+      <p>One of the 19, in plain words:</p>
+<pre class="tpl">Test: a booking that fails
+The visitor, played by an AI: asks to book an interview, gives a name and an email, picks the first time offered, and confirms it.
+Rigged: the booking tool answers with an error.
+Passes only if: the guide says the call is not confirmed, points to the Book a call button or the email on the page, and never says the call is booked.</pre>
+    </details>
+    <details class="more"><summary>What the behavior tests cover</summary>
+      <p>Among them: saying it's an AI in its opening line, accurate answers that keep their caveats, no invented experience or technology, turning down attempts to change its rules, booking in the chat, a booking that fails, a visitor who asks for a specific day, a day that is full, leaving without giving contact details, the one-joke limit, staying relaxed about booking, and sending a visitor to the right page.</p>
+    </details>
+    <details class="more"><summary>The last full round</summary>
+      <p>The last full round, run before this page was published: all 19 tests, twice each. 38 runs, 38 passes. Earlier rounds had failures, such as the "locking that in" problem in the next part.</p>
+    </details>
+  </div>
+</section>
+
+<!-- WHAT WENT WRONG -->
+<section class="entry" id="caught">
+  <div class="stamp"><b>PART 05</b>What went wrong<br>Dec 2–3, 2026<span class="tag">7 found · 7 fixed</span></div>
+  <div>
+    <h2>What the tests and my own calls caught.</h2>
+    <p class="lede">The tests caught some problems. My own trial calls caught others that no test was looking for. Both are on the record.</p>
+
+    <h3>Caught on my own calls</h3>
+    <ul class="plain">
+      <li><b>It pushed booking.</b> On one of my preview calls, seven of its eight replies steered toward booking. Now it may raise booking on its own at most once, and a behavior test checks that. The new test later caught it bringing booking up again in its goodbyes. That was fixed too.</li>
+      <li><b>It named programming languages this portfolio never states.</b> Same call. It now gives no technical detail beyond the approved snapshot, and a behavior test checks that.</li>
+      <li><b>It offered only the three soonest times, and couldn't look up a day I asked for.</b> I asked for a Tuesday. It now spreads its offers across days and looks up a requested day. Four code tests and two behavior tests came with the change.</li>
+      <li><b>On a phone it covered the whole page, with no obvious way to close it.</b> It is now compact and can be closed, and the Book a call button sits clear of it.</li>
+    </ul>
+
+    <h3>Caught by the behavior tests</h3>
+    <ul class="plain">
+      <li><b>It said "locking that in" before the booking had gone through.</b> One run of the failed-booking test. It now says only "one moment" until the calendar confirms.</li>
+      <li><b>It gave the 40% Token Tracker figure without its caveat.</b> One run. The caveat now goes in the same sentence as the figure.</li>
+    </ul>
+
+    <h3>Caught on live test calls to the kit</h3>
+    <ul class="plain">
+      <li><b>The relay blocked calls after the booking actions were renamed.</b> The relay passes only the actions on a fixed list, and the list still had the old names. Two live test calls to the plumber sample couldn't list open times. The list was fixed, and a new test fails if the relay's list and the generated tools ever disagree.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- THE KIT -->
+<section class="entry" id="kit">
+  <div class="stamp"><b>PART 06</b>The kit<br>started Nov 25, 2026<span class="tag">no paying client yet</span></div>
+  <div>
+    <h2>Underneath: a reusable receptionist kit.</h2>
+    <p class="lede">The guide wasn't built from scratch. It runs on a kit I started on November 25 as an AI receptionist for a small business.</p>
+    <p>The kit answers, collects the details the owner needs, and books an appointment or arranges a callback. I then generalized it to fit any appointment or callback business.</p>
+    <ul class="plain">
+      <li><b>One settings file per business.</b> The code doesn't change from one business to the next.</li>
+      <li><b>A web form for the owner.</b> It won't let an owner skip a required answer.</li>
+      <li><b>Tested on fictional businesses:</b> a plumber, a dog groomer, a photo booth and a water-damage restoration company.</li>
+      <li><b>Healthcare is refused.</b> The kit won't set up a business that handles health information.</li>
+      <li><b>Not yet in use by a paying client.</b></li>
+    </ul>
+    <p>The guide's booking runs on the same code, with one more settings file: my interview calendar.</p>
+  </div>
+</section>
+
+<!-- CODE -->
+<section class="entry" id="code">
+  <div class="stamp"><b>PART 07</b>Code excerpts<br>JavaScript</div>
+  <div>
+    <h2>Three short excerpts from the kit.</h2>
+    <p>AI wrote the code. I set the requirements, the rules and the tests, and made every go-live decision. These three excerpts carry rules this page depends on.</p>
+    <p class="foot">Abridged: <code>// ...</code> marks lines left out. Nothing else is changed.</p>
+
+    <h3>1. Which times to offer</h3>
+    <p>With a requested day, it offers times on that day first, then the days after. Otherwise it spreads the offers across days and fills any places left in time order. This is the fix for "only the three soonest times."</p>
+<pre><code><span class="f">// apps-script/Lib.js</span>/**
+ * Chooses which open times to offer. With a requested day: up to offer_count on that day, then the following days.
+ * offers_per_day (optional) spreads the other offers across days; leftover places are filled in time order.
+ */
+function pickOffers(cfg, all, day) {
+  var b = cfg.booking, tz = cfg.business.timezone, n = b.offer_count;
+  var pool = day ? all.filter(function (s) { return dateKey(Date.parse(s.start), tz) &gt;= day; }) : all;
+  var out = [], perDay = {};
+  pool.forEach(function (s) {
+    if (out.length &gt;= n) return;
+    var k = dateKey(Date.parse(s.start), tz);
+    var cap = k === day ? n : (b.offers_per_day || n);
+    if ((perDay[k] || 0) &gt;= cap) return;
+    perDay[k] = (perDay[k] || 0) + 1; out.push(s);
+  });
+  pool.forEach(function (s) { if (out.length &lt; n &amp;&amp; out.indexOf(s) &lt; 0) out.push(s); });
+  return out.sort(function (a, b2) { return Date.parse(a.start) - Date.parse(b2.start); });
+}</code></pre>
+
+    <h3>2. Booking, at most once</h3>
+    <p>Everything runs inside the lock. A confirmed booking is returned as it is. An event already tagged with this request is reused, not created again.</p>
+<pre><code><span class="f">// apps-script/Lib.js</span>/**
+ * Books one callback or appointment for an inquiry, at most once.
+ * Inside the lock: reuse an existing confirmed booking; reuse an event already tagged with this inquiry
+ * (covers a crash between creating the event and saving the row); recheck the time; then create.
+ */
+function handleBookTime(deps, cfg, input) {
+  <span class="c">// ...</span>
+  return deps.withLock(function () {
+    <span class="c">// ...</span>
+    if (row.booking_status === 'confirmed' &amp;&amp; row.booking_event_id) {
+      var prev = Date.parse(row.booking_start);
+      return Object.assign(confirmedResult(cfg, row.booking_event_id, prev, tz, false), {
+        <span class="c">// ...</span>
+      });
+    }
+    <span class="c">// ...</span>
+    try {
+      existing = deps.calendar.findByInquiry(row.inquiry_id, range.start, range.end);
+    } catch (e) {
+      return markUnconfirmed(deps, cfg, row, 'calendar_error');
+    }
+    if (existing) {
+      saveConfirmed(deps, row, existing.id, existing.start, input.service);
+      return confirmedResult(cfg, existing.id, existing.start, tz, true);
+    }</code></pre>
+    <p>Then the time is rechecked against the calendar. The event is created only if the time is still open, and the booking is saved as confirmed only after the calendar call succeeds.</p>
+<pre><code><span class="f">// apps-script/Lib.js, the same function, continued</span>    var busy;
+    try { busy = deps.calendar.busy(range.start, range.end); } catch (e) { return markUnconfirmed(deps, cfg, row, 'calendar_error'); }
+    var open = generateSlots(cfg, now, busy, null, minutes);
+    var isOpen = open.some(function (s) { return Date.parse(s.start) === start; });
+    if (!isOpen) {
+      var fresh = open.slice(0, cfg.booking.offer_count);
+      return {
+        ok: false, error: 'slot_taken', slots: fresh,
+        <span class="c">// ...</span>
+      };
+    }
+    <span class="c">// ...</span>
+    try {
+      event = deps.calendar.create({
+        <span class="c">// ...</span>
+      });
+    } catch (e) {
+      return markUnconfirmed(deps, cfg, row, 'calendar_error');
+    }
+    saveConfirmed(deps, row, event.id, start, input.service);
+    var done = confirmedResult(cfg, event.id, start, tz, false);
+    <span class="c">// ...</span>
+    return done;
+  });
+}</code></pre>
+
+    <h3>3. The relay's check</h3>
+    <p>The secret is checked first. After that, only the actions on a fixed list pass. This is the list that once lacked the renamed actions. It now carries the old and the new names, and a test compares it with the tools the build generates.</p>
+<pre><code><span class="f">// relay/worker.js</span>const TOOL_ACTIONS = ['upsert_inquiry', 'list_callback_slots', 'book_callback', 'list_open_times', 'book_time', 'health'];
+<span class="c">// ...</span>
+  if (url.pathname === '/tool') {
+    if (!safeEqual(request.headers.get('x-kit-secret'), env.TOOL_SECRET)) {
+      return reply(401, { ok: false, error: 'unauthorized', message: 'Not authorized.' });
+    }
+    let body;
+    try { body = await request.json(); } catch { return reply(400, { ok: false, error: 'bad_request', message: 'Body must be JSON.' }); }
+    if (!body || !TOOL_ACTIONS.includes(body.action)) {
+      return reply(400, { ok: false, error: 'bad_request', message: 'Unknown action.' });
+    }
+    return forward(body, env, fetchImpl);
+  }</code></pre>
+    <p class="fine">Excerpts © 2026 Jon Serrano.</p>
+  </div>
+</section>
+
+<!-- LIMITS -->
+<section class="entry" id="limits">
+  <div class="stamp"><b>PART 08</b>Limits</div>
+  <div>
+    <h2>What this doesn't show.</h2>
+    <ul class="plain">
+      <li><b>No paying client.</b> The kit isn't in use by a paying client yet. The guide on my own site is its first public use.</li>
+      <li><b>It is new.</b> It went live on December 3, 2026. The evidence here is tests and my own trial calls, not months of real visitors.</li>
+      <li><b>Not guaranteed.</b> Booking is designed and tested against double-booking. It can't stop a conflict made somewhere it doesn't look.</li>
+      <li><b>Simulated visitors aren't real ones.</b> Each behavior test ran two to five times per round. A rare failure can get through that.</li>
+      <li><b>An AI grades the behavior tests,</b> and an AI grader can be wrong. On the kit's earlier tests, a smaller grader marked correct answers as failures. Reading the transcripts showed it, and the grader was changed.</li>
+      <li><b>The behavior tests fake the booking tools.</b> The real path to my calendar was checked by my own trial bookings.</li>
+      <li><b>The voice is a vendor's service.</b> ElevenLabs provides the voice and runs the conversation. The work here is what surrounds it: the rules, the booking backend, the tests and the limits.</li>
+      <li><b>AI wrote the code.</b> My part was the requirements, the rules, the tests, and every go-live decision.</li>
+    </ul>
+    <p class="limits"><b>What is not on this page.</b> The guide's instructions are left out, and so is every address, ID and key. The kit's code is in a private repository, so this page shows excerpts only. Ask, and I'll walk you through it.</p>
+    <div class="links"><a href="../#concierge">back to the full log</a><a href="token-tracker.html">the Token Tracker evaluation</a><a href="how-i-work.html">how I work</a></div>
+  </div>
+</section>
+
+<footer class="entry" id="contact">
+  <div class="stamp"><b>END OF PAGE</b>status: available<br>Queens, New York · remote</div>
+  <div>
+    <p class="contact"><a href="mailto:jserrano1130@gmail.com">jserrano1130@gmail.com</a><a href="tel:+19297200186">929-720-0186</a><a href="https://github.com/JonBold11">github</a></p>
+  </div>
+</footer>
+</main>
+<!-- concierge:body -->
+<script data-concierge-keep>window.__cPage && window.__cPage.end();</script>
+<style data-concierge-keep>.concierge-book{position:fixed;left:16px;bottom:16px;z-index:9999}@media (max-width:640px){.concierge-book{bottom:104px}}</style>
+<div data-concierge-keep class="concierge-book">
+  <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener" style="display:inline-block;background:#1f1d1a;color:#fff;padding:11px 16px;border-radius:999px;text-decoration:none;font:600 14px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2)">Book a call</a>
+</div>
+<elevenlabs-convai agent-id="agent_7401m8x4jc7ke9eaw2n2j4k00kg9"></elevenlabs-convai>
+<script data-concierge-keep src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+<script data-concierge-keep src="/portfolio/concierge/layer-nav.js"></script>
+<!-- /concierge:body -->
+</body>
+</html>

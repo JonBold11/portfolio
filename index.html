@@ -174,8 +174,8 @@ footer.entry{padding-bottom:6rem}
   <p class="line">jon_serrano <span>//</span> the full log</p>
   <h1>The long version.</h1>
   <p class="bridge">The <a href="https://jonbold11.github.io/portfolio-visual/">one-page summary</a> makes the claims. This page shows how I got there.<span class="cursor"></span></p>
-  <nav class="cmds"><a href="#record">token tracker</a><a href="#delivered">the automation</a><a href="#watch">the watch</a><a href="#sops">my SOPs</a><a href="#service">service</a></nav>
-  <p class="skip">Just want the evidence?<br><a href="evidence/token-tracker.html">the evaluation</a> <a href="evidence/token-tracker.html#code">code excerpts</a> <a href="evidence/how-i-work.html">my SOPs</a></p>
+  <nav class="cmds"><a href="#record">token tracker</a><a href="#concierge">the concierge</a><a href="#delivered">the automation</a><a href="#watch">the watch</a><a href="#sops">my SOPs</a><a href="#service">service</a></nav>
+  <p class="skip">Just want the evidence?<br><a href="evidence/token-tracker.html">the evaluation</a> <a href="evidence/token-tracker.html#code">code excerpts</a> <a href="evidence/concierge.html">the concierge build</a> <a href="evidence/how-i-work.html">my SOPs</a></p>
 </header>
 
 <!-- CASE STUDY -->
@@ -218,9 +218,37 @@ footer.entry{padding-bottom:6rem}
   </div>
 </section>
 
+<!-- CONCIERGE -->
+<section class="entry" id="concierge" data-read>
+  <div class="stamp"><b>ENTRY 02</b>Portfolio concierge<br>Nov 25–Dec 3, 2026<span class="tag">129 code tests · 19 behavior tests</span></div>
+  <div>
+    <h2>Putting an AI in front of visitors, and keeping it honest.</h2>
+    <p class="lede">The AI guide in the corner of this page is my work. It answers questions about this portfolio, books an interview on my calendar, and stays with you as you move between pages. Try it while you read.</p>
+
+    <h3>It started as a receptionist for a small business</h3>
+    <p>On November 25 I started building an AI receptionist for a small business: it answers, collects the details the owner needs, and books an appointment or arranges a callback. I turned it into a kit for any appointment or callback business, and tested it on fictional ones. No paying client uses the kit yet.</p>
+
+    <h3>The guide is that kit, pointed at my own calendar</h3>
+    <p>An ElevenLabs voice agent holds the conversation, by voice or typed chat. To book, it goes through a small relay that checks a shared secret, then a script in my Google account. The script reads the busy time on my calendars, books a 30-minute Google Meet call, and sends you a calendar invite.</p>
+
+    <h3>It says "booked" only when the calendar says so</h3>
+    <p>Requests run one at a time. Before creating anything, the script checks whether you already have a booking, whether an event for you is already on the calendar, and whether the time is still open. The guide tells you it's booked only after the calendar confirms it.</p>
+
+    <h3>Rules and tests before launch</h3>
+    <p>It answers only from an approved snapshot of this portfolio, keeps the caveats, and never invents experience or technology. Calls end at five minutes, and only this site can start one. It passes 129 automated code tests and 19 behavior tests. The behavior tests are simulated conversations: one AI plays a visitor, and a separate AI grades the transcript against written pass criteria.</p>
+
+    <h3>What my own calls and the tests caught</h3>
+    <p>One of my preview calls found it steering seven of eight replies toward booking, and naming programming languages this portfolio never states. Each got a rule and a test. The tests caught it saying "locking that in" before a booking had gone through, and giving the 40% Token Tracker figure without its caveat. Later trial calls found that it offered only the three soonest times, couldn't look up the Tuesday I asked for, and covered the whole page on a phone. Each one is fixed.</p>
+
+    <p class="limits"><b>What this shows.</b> I can put an AI agent in front of real people with written rules, tests and limits, and fix what real use turns up. <b>What it doesn't show.</b> No paying client uses the kit yet. The guide went live on December 3, so the evidence is tests and my own trial calls, not months of visitors. Booking is designed and tested against double-booking, not guaranteed. AI wrote the code. My part was the requirements, the rules, the tests, and every go-live decision.</p>
+
+    <div class="links"><a href="evidence/concierge.html">how it's built and tested</a> <a href="evidence/concierge.html#code">code excerpts</a></div>
+  </div>
+</section>
+
 <!-- DELIVERED -->
 <section class="entry" id="delivered" data-read>
-  <div class="stamp"><b>ENTRY 02</b>Built for someone else<br>2024 <span class="tag">used 7–8 months</span></div>
+  <div class="stamp"><b>ENTRY 03</b>Built for someone else<br>2024 <span class="tag">used 7–8 months</span></div>
   <div>
     <h2>Built it, handed it over, and she outgrew it.</h2>
     <p>I built a social media marketing workflow in Make for a friend: she wrote one post, and the automation adapted it and published it across several platforms. I built it step by step with AI guiding me, before AI could connect to Make directly. It started as a TikTok automation, and we spent about a week adapting it for the other platforms. She used it for seven or eight months, and along the way I taught her how to use AI on her own. She eventually outgrew the workflow.</p>
@@ -231,7 +259,7 @@ footer.entry{padding-bottom:6rem}
 
 <!-- WATCH -->
 <section class="entry" id="watch" data-read>
-  <div class="stamp"><b>ENTRY 03</b>Built for my daughter<br>Sep 2026<span class="tag">2 devices · 15 test programs</span></div>
+  <div class="stamp"><b>ENTRY 04</b>Built for my daughter<br>Sep 2026<span class="tag">2 devices · 15 test programs</span></div>
   <div>
     <h2>Designing for a user who can't read a clock.</h2>
     <p class="lede">The front page shows the watch running. This is how it was built, and why it works for a small child and a busy parent.</p>
@@ -254,7 +282,7 @@ footer.entry{padding-bottom:6rem}
 
 <!-- HOW I WORK -->
 <section class="entry" id="sops" data-read>
-  <div class="stamp"><b>ENTRY 04</b>How I work<br>every project</div>
+  <div class="stamp"><b>ENTRY 05</b>How I work<br>every project</div>
   <div>
     <h2>8 lines of my SOPs.</h2>
     <p class="sub">(standard operating procedures)</p>
@@ -282,7 +310,7 @@ footer.entry{padding-bottom:6rem}
 
 <!-- WHAT I BRING -->
 <section class="entry" id="service" data-read>
-  <div class="stamp"><b>ENTRY 05</b>Service<br>U.S. Army<br>Iraq · Kuwait</div>
+  <div class="stamp"><b>ENTRY 06</b>Service<br>U.S. Army<br>Iraq · Kuwait</div>
   <div>
     <h2>The Army-to-AI table, explained.</h2>
     <p>Each row of the table on the front page, with the story behind it.</p>
