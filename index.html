@@ -174,7 +174,7 @@ footer.entry{padding-bottom:6rem}
   <p class="line">jon_serrano <span>//</span> the full log</p>
   <h1>The long version.</h1>
   <p class="bridge">The <a href="https://jonbold11.github.io/portfolio-visual/">one-page summary</a> makes the claims. This page shows how I got there.<span class="cursor"></span></p>
-  <nav class="cmds"><a href="#record">token tracker</a><a href="#concierge">the concierge</a><a href="#delivered">the automation</a><a href="#watch">the watch</a><a href="#sops">my SOPs</a><a href="#service">service</a></nav>
+  <nav class="cmds"><a href="#record">token tracker</a><a href="#concierge">the concierge</a><a href="#delivered">the automation</a><a href="#watch">the watch</a><a href="#sops">my SOPs</a><a href="#service">service</a><a href="#pixtokai">PixTokAi</a></nav>
   <p class="skip">Just want the evidence?<br><a href="evidence/token-tracker.html">the evaluation</a> <a href="evidence/token-tracker.html#code">code excerpts</a> <a href="evidence/concierge.html">the concierge build</a> <a href="evidence/how-i-work.html">my SOPs</a></p>
 </header>
 
@@ -248,10 +248,10 @@ footer.entry{padding-bottom:6rem}
 
 <!-- DELIVERED -->
 <section class="entry" id="delivered" data-read>
-  <div class="stamp"><b>ENTRY 03</b>Built for someone else<br>2024 <span class="tag">used 7–8 months</span></div>
+  <div class="stamp"><b>ENTRY 03</b>Built for someone else<br>2024 <span class="tag">reported use: 7–8 months</span></div>
   <div>
     <h2>Built it, handed it over, and she outgrew it.</h2>
-    <p>I built a social media marketing workflow in Make for a friend: she wrote one post, and the automation adapted it and published it across several platforms. I built it step by step with AI guiding me, before AI could connect to Make directly. It started as a TikTok automation, and we spent about a week adapting it for the other platforms. She used it for seven or eight months, and along the way I taught her how to use AI on her own. She eventually outgrew the workflow.</p>
+    <p>I built a social media marketing workflow in Make for a friend: she wrote one post, and the automation adapted it and published it across several platforms. I built it step by step with AI guiding me, before AI could connect to Make directly. It started as a TikTok automation, and we spent about a week adapting it for the other platforms. She reported using it for seven or eight months, and along the way I taught her how to use AI on her own. She eventually outgrew the workflow.</p>
     <blockquote>Jon built me a TikTok automation, and we spent about a week adapting it for other platforms. I used it for seven or eight months, and along the way he taught me how to use AI on my own. I eventually outgrew the workflow, but it helped me get started. Now I run a social media marketing agency and manage several mortgage broker accounts, and even helped UWM create their two-day, in-person AI course for loan officers.<cite>— P. Pointer, runs a social media marketing agency</cite></blockquote>
     <p class="limits"><b>What this shows.</b> I build for handoff: she used it for months, learned to use AI herself, and moved past what I built. <b>What it doesn't show.</b> I don't have a measured figure for the time it saved her, so I'm not claiming one.</p>
   </div>
@@ -353,14 +353,29 @@ footer.entry{padding-bottom:6rem}
     </div>
 
     <div class="story">
-      <p class="era">Since</p>
+      <p class="era">New York · 2005–2010</p>
       <h3>Talks to executives</h3>
       <p>Sheikhs through an interpreter, a battalion commander before I'd made sergeant, then years in customer-facing jobs.</p>
       <details><summary>The story</summary>
-        <p>After the Army I sold sightseeing flights, worked a hotel front desk and served customers at a bank: years of explaining things to people who didn't share my vocabulary, often when something had gone wrong. It's why I can explain a system to the engineer who builds it and the executive who pays for it, and have both trust what I'm saying.</p>
+        <p>From 2005 to 2010, between Reserve deployments, I worked in aviation tourism sales, as a residential concierge, and as a bank teller in New York.</p>
       </details>
     </div>
 
+    <div class="story">
+      <p class="era">2011–2017 · 2017–now</p>
+      <h3>Recovery and independent work</h3>
+      <p>From 2011 to 2017, I took a career break for recovery from injuries sustained in military service. I incorporated Eggheaded Steel, Inc. on April 3, 2017, and worked part time on independent projects while my recovery continued. I started with artwork and apparel. The shop didn’t launch, but the design problem led me to build software. That became a path into workflow automation, AI evaluation, and teaching other people to run what I built.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PIXTOKAI -->
+<section class="entry" id="pixtokai" data-read>
+  <div class="stamp"><b>ENTRY 07</b>PixTokAi<br>2024<span class="tag">prototype</span></div>
+  <div>
+    <h2>From artwork to API calls.</h2>
+    <p>PixTokAi, first called Yes And, began with a question: could I make the artwork-to-apparel design process repeatable? I built a prototype connecting generated artwork to Printify through Firebase and REST APIs, working with JSON payloads for image uploads, product variants, and print placement.</p>
+    <p>The artwork upload returned an image ID; the next request used that ID to tell Printify which product variants would use the image and where to print it.</p>
   </div>
 </section>
 
