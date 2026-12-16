@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><!-- draft: keep out of search engines until launch -->
 <title>Portfolio concierge: the build — Jon Serrano</title>
-<meta name="description" content="How the AI guide on my portfolio works: the booking path, the rules it follows, the tests it passed before launch, what went wrong, and what it doesn't show.">
+<meta name="description" content="How the AI guide on my portfolio works: the booking path, the rules it follows, the tests it passed before launch, what went wrong, and its limits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -26,10 +26,6 @@
   <h1>The build behind the AI guide.</h1>
   <p class="bridge">The <a href="../#concierge">full log</a> tells the story. This page is the record: how the guide works, how it books, the rules it follows, how it was tested, and what went wrong.</p>
   <nav class="cmds"><a href="#how">how it works</a><a href="#booking">booking</a><a href="#rules">rules</a><a href="#testing">testing</a><a href="#caught">what went wrong</a><a href="#kit">the kit</a><a href="#code">code</a><a href="#limits">limits</a></nav>
-  <div class="shows">
-    <p class="k">What this shows an employer</p>
-    <p>I can put an AI agent in front of real people: written rules for what it may say, tests before any visitor met it, limits on its use, and a record of what my own trial calls caught.</p>
-  </div>
 </header>
 
 <!-- HOW IT WORKS -->
@@ -287,16 +283,15 @@ function handleBookTime(deps, cfg, input) {
 <section class="entry" id="limits">
   <div class="stamp"><b>PART 08</b>Limits</div>
   <div>
-    <h2>What this doesn't show.</h2>
+    <h2>Limits.</h2>
     <ul class="plain">
       <li><b>No paying client.</b> The kit isn't in use by a paying client yet. The guide on my own site is its first public use.</li>
-      <li><b>It is new.</b> It went live on December 3, 2026. The evidence here is tests and my own trial calls, not months of real visitors.</li>
+      <li><b>It is new.</b> It went live on December 3, 2026. The evidence so far is tests and my own trial calls.</li>
       <li><b>Not guaranteed.</b> Booking is designed and tested against double-booking. It can't stop a conflict made somewhere it doesn't look.</li>
       <li><b>Simulated visitors aren't real ones.</b> Each behavior test ran two to five times per round. A rare failure can get through that.</li>
       <li><b>An AI grades the behavior tests,</b> and an AI grader can be wrong. On the kit's earlier tests, a smaller grader marked correct answers as failures. Reading the transcripts showed it, and the grader was changed.</li>
       <li><b>The behavior tests fake the booking tools.</b> The real path to my calendar was checked by my own trial bookings.</li>
       <li><b>The voice is a vendor's service.</b> ElevenLabs provides the voice and runs the conversation. The work here is what surrounds it: the rules, the booking backend, the tests and the limits.</li>
-      <li><b>AI wrote the code.</b> My part was the requirements, the rules, the tests, and every go-live decision.</li>
     </ul>
     <p class="limits"><b>What is not on this page.</b> The guide's instructions are left out, and so is every address, ID and key. The kit's code is in a private repository, so this page shows excerpts only. Ask, and I'll walk you through it.</p>
     <div class="links"><a href="../#concierge">back to the full log</a><a href="token-tracker.html">the Token Tracker evaluation</a><a href="how-i-work.html">how I work</a></div>
@@ -312,9 +307,9 @@ function handleBookTime(deps, cfg, input) {
 </main>
 <!-- concierge:body -->
 <script data-concierge-keep>window.__cPage && window.__cPage.end();</script>
-<style data-concierge-keep>.concierge-book{position:fixed;left:16px;bottom:16px;z-index:9999}@media (max-width:640px){.concierge-book{bottom:104px}}</style>
+<style data-concierge-keep>body{padding-bottom:6rem}.concierge-book{position:fixed;left:16px;bottom:16px;z-index:9999}.concierge-book a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#16181A;color:#F2EEE5;border-radius:3px;text-decoration:none;font:600 15px/1 "Public Sans",system-ui,sans-serif}.concierge-book a:hover{background:#B33B0A}@media (max-width:640px){body{padding-bottom:0}.concierge-book{position:static;padding:1.5rem 1.5rem 7rem}}</style>
 <div data-concierge-keep class="concierge-book">
-  <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener" style="display:inline-block;background:#1f1d1a;color:#fff;padding:11px 16px;border-radius:999px;text-decoration:none;font:600 14px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2)">Book a call</a>
+  <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener" >Book a call</a>
 </div>
 <elevenlabs-convai agent-id="agent_7401m8x4jc7ke9eaw2n2j4k00kg9"></elevenlabs-convai>
 <script data-concierge-keep src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>

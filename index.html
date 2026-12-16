@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F2EEE5; --paper-2:#E9E3D6; --ink:#16181A; --ink-2:#45474A; --ink-3:#6B6A66;
-  --rule:#CFC7B6; --signal:#C4410C; --neutral:#827D74; --signal-wash:#F6DCCB;
+  --paper:#F2EEE5; --paper-2:#E9E3D6; --ink:#16181A; --ink-2:#45474A; --ink-3:#62615D;
+  --rule:#CFC7B6; --signal:#B33B0A; --neutral:#827D74; --signal-wash:#F6DCCB;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --serif:"Fraunces",Georgia,serif;
   --sans:"Public Sans",system-ui,sans-serif;
@@ -41,7 +41,7 @@ a:hover{color:var(--signal)}
 .entry{display:grid;grid-template-columns:var(--margin) minmax(0,var(--col));gap:0 2.5rem;padding:4.5rem 0 1rem}
 .stamp{font:400 .72rem/1.5 var(--mono);color:var(--ink-3);letter-spacing:.03em;padding-top:.5rem;position:relative}
 .stamp b{display:block;color:var(--ink);font-weight:500;font-size:.8rem;letter-spacing:.08em}
-.stamp .tag{display:inline-block;margin-top:.6rem;padding:.1rem .4rem;border:1px solid currentColor;border-radius:2px}
+.stamp .tag{display:table;margin-top:.6rem;padding:.1rem .4rem;border:1px solid currentColor;border-radius:2px}
 .stamp .tag.fail{color:var(--signal)}
 @media (min-width:900px){.stamp{position:sticky;top:4rem;align-self:start}}
 
@@ -61,7 +61,7 @@ h1 em{font-style:normal;color:var(--signal)}
 .cmds a::before{content:"→ ";color:var(--signal)}
 .skip{margin:1.6rem 0 0;font:400 .78rem/1.9 var(--mono);color:var(--ink-3)}
 .skip a{color:var(--ink-2);white-space:nowrap;margin-right:1rem;text-decoration:none;border-bottom:1px solid var(--rule)}
-.skip a::after{content:" ↗";color:var(--signal)}
+.skip a::after{content:" →";color:var(--signal)}
 
 /* depth markers */
 .depth{display:flex;align-items:center;gap:1rem;margin:3.5rem 0 0;font:500 .72rem/1.4 var(--mono);
@@ -108,7 +108,7 @@ details.table td,details.table th{text-align:left;padding:.3rem .5rem;border-bot
 
 .links{font:500 .82rem/1.9 var(--mono);margin-top:1.4rem}
 .links a{white-space:nowrap;text-decoration:none;border-bottom:1px solid var(--rule);margin-right:1.6rem}
-.links a::after{content:" ↗";color:var(--signal)}
+.links a::after{content:" →";color:var(--signal)}
 
 /* pending */
 .pending{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(196,65,12,.06) 6px 12px);border:1px dashed var(--signal);padding:.05rem .35rem;border-radius:2px;font:400 .82em var(--mono);color:var(--signal)}
@@ -156,6 +156,30 @@ footer.entry{padding-bottom:6rem}
   .row{grid-template-columns:1fr;gap:.25rem}
   .verdict{grid-template-columns:repeat(2,auto);gap:1.5rem}
 }
+
+/* Cinematic D: shared inner-page presentation. */
+:root {
+  color-scheme:dark;
+  --paper:#111411;--paper-2:#1b211c;--ink:#f4efe3;--ink-2:#c7d1c6;--ink-3:#aebcaf;
+  --rule:#414b42;--signal:#b2f6da;--neutral:#8a9b8b;--signal-wash:#304c3a;
+  --forest:#85bb8b;--warning:#ff6773;
+}
+body {
+  background-image:linear-gradient(rgba(133,187,139,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(133,187,139,.035) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.bar,.meter{background:rgba(17,20,17,.95)}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em}
+h1 em,.stamp b,.hero .line span,.depth b{color:var(--forest)}
+a,.bar a,.skip a,.links a{color:var(--signal)}
+a:hover,.bar a:hover,.links a:hover{color:var(--ink)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.chart,.shows,.corrections,pre{background-color:var(--paper-2);border-color:var(--rule);border-radius:.65rem}
+pre{font-size:.8rem;max-width:100%}
+pre .c{color:#acbcad}
+.stamp .tag.fail,table.data tr.miss .n.r,.row.miss .lbl,.row.miss .n{color:var(--warning)}
+::selection{color:var(--ink)}
 </style>
 <!-- concierge:head --><script src="/portfolio/concierge/page-scope.js"></script><!-- /concierge:head -->
 </head>
@@ -175,18 +199,18 @@ footer.entry{padding-bottom:6rem}
   <h1>The long version.</h1>
   <p class="bridge">The <a href="https://jonbold11.github.io/portfolio-visual/">one-page summary</a> makes the claims. This page shows how I got there.<span class="cursor"></span></p>
   <nav class="cmds"><a href="#record">token tracker</a><a href="#concierge">the concierge</a><a href="#delivered">the automation</a><a href="#watch">the watch</a><a href="#sops">my SOPs</a><a href="#service">service</a><a href="#pixtokai">PixTokAi</a></nav>
-  <p class="skip">Just want the evidence?<br><a href="evidence/token-tracker.html">the evaluation</a> <a href="evidence/token-tracker.html#code">code excerpts</a> <a href="evidence/concierge.html">the concierge build</a> <a href="evidence/how-i-work.html">my SOPs</a></p>
+  <p class="skip">Just want the evidence? <a href="evidence/">All the records</a></p>
 </header>
 
 <!-- CASE STUDY -->
 <section class="entry" id="record" data-read>
-  <div class="stamp"><b>ENTRY 01</b>Token Tracker<br>Nov 20–21, 2026<span class="tag">6 runs · 6 pass</span></div>
+  <div class="stamp"><b>ENTRY 01</b>Token Tracker<br>Nov 20–21, 2026<span class="tag">today's setup: 6 runs, all passed</span></div>
   <div>
     <h2>How I measured the 40%.</h2>
     <p class="lede">While building Exocorder, an Android app I'm developing, my AI usage grew faster than I could sustain. I didn't want to guess at the cause, so I set out to measure it.</p>
 
     <h3>What I built</h3>
-    <p>A runner that gives the AI one written task at a time, checks the result with a fixed test, and records exactly how many tokens the task used. "Done" is decided by the test, not by the AI. Every task runs on a throwaway copy of the real project, so nothing touches the original.</p>
+    <p>A runner that gives the AI one written task at a time, checks the result with a fixed test, and records exactly how many tokens the task used. "Done" is decided by the test. Every task runs on a throwaway copy of the real project, so nothing touches the original.</p>
 
     <h3>My first attempt failed, and I kept the record</h3>
     <p>My first method saved only 8% against a plain AI session, far short of my 50% goal. The session records showed why: the AI barely used the code map I gave it, and reading code was three-quarters of the cost.</p>
@@ -210,9 +234,9 @@ footer.entry{padding-bottom:6rem}
     <p>The biggest lever turned out to be a setting: how hard the model "thinks." Lowering it, filtering what the AI is shown, and keeping its output short brought a lean version to about half the tokens.</p>
 
     <h3>Why I gave some of that back</h3>
-    <p>A separate AI reviewer graded the work without knowing which setup produced it or what it cost. The lean version was writing thinner tests. I added rules that require full coverage and made them the default. That costs more tokens, and it was the right trade. Today's setup ranked most thorough on two of three tasks in the first round.</p>
+    <p>A separate AI reviewer graded the work without knowing which setup produced it or what it cost. The lean version was writing thinner tests. I added rules that require full coverage and made them the default. That costs more tokens. Today's setup ranked most thorough on two of three tasks in the first round.</p>
 
-    <p class="limits"><b>What this doesn't show.</b> These are tokens, not dollars; I use a subscription. It's a small sample: three real tasks, run twice each, and one task varied a lot between runs. Most of the saving comes from the effort setting; my method adds about 13% on top. AI wrote the code. My part was the problem, the rules, the tests, and deciding what to keep.</p>
+    <p class="limits">These are tokens, not dollars; I pay a flat subscription. The sample is small: three real tasks, run twice each, and one task varied a lot between runs. Most of the saving comes from the effort setting; my method adds about 13% on top.</p>
 
     <div class="links"><a href="evidence/token-tracker.html">the evaluation</a><a href="evidence/token-tracker.html#code">code excerpts</a></div>
   </div>
@@ -222,7 +246,7 @@ footer.entry{padding-bottom:6rem}
 <section class="entry" id="concierge" data-read>
   <div class="stamp"><b>ENTRY 02</b>Portfolio concierge<br>Nov 25–Dec 3, 2026<span class="tag">129 code tests · 19 behavior tests</span></div>
   <div>
-    <h2>Putting an AI in front of visitors, and keeping it honest.</h2>
+    <h2>Putting an AI in front of visitors, with rules and tests.</h2>
     <p class="lede">The AI guide in the corner of this page is my work. It answers questions about this portfolio, books an interview on my calendar, and stays with you as you move between pages. Try it while you read.</p>
 
     <h3>It started as a receptionist for a small business</h3>
@@ -240,7 +264,7 @@ footer.entry{padding-bottom:6rem}
     <h3>What my own calls and the tests caught</h3>
     <p>One of my preview calls found it steering seven of eight replies toward booking, and naming programming languages this portfolio never states. Each got a rule and a test. The tests caught it saying "locking that in" before a booking had gone through, and giving the 40% Token Tracker figure without its caveat. Later trial calls found that it offered only the three soonest times, couldn't look up the Tuesday I asked for, and covered the whole page on a phone. Each one is fixed.</p>
 
-    <p class="limits"><b>What this shows.</b> I can put an AI agent in front of real people with written rules, tests and limits, and fix what real use turns up. <b>What it doesn't show.</b> No paying client uses the kit yet. The guide went live on December 3, so the evidence is tests and my own trial calls, not months of visitors. Booking is designed and tested against double-booking, not guaranteed. AI wrote the code. My part was the requirements, the rules, the tests, and every go-live decision.</p>
+    <p class="limits">No paying client uses the kit yet. The guide went live on December 3, so the evidence so far is tests and my own trial calls. Booking is designed and tested against double-booking, but it isn't guaranteed.</p>
 
     <div class="links"><a href="evidence/concierge.html">how it's built and tested</a> <a href="evidence/concierge.html#code">code excerpts</a></div>
   </div>
@@ -251,9 +275,9 @@ footer.entry{padding-bottom:6rem}
   <div class="stamp"><b>ENTRY 03</b>Built for someone else<br>2024 <span class="tag">reported use: 7–8 months</span></div>
   <div>
     <h2>Built it, handed it over, and she outgrew it.</h2>
-    <p>I built a social media marketing workflow in Make for a friend: she wrote one post, and the automation adapted it and published it across several platforms. I built it step by step with AI guiding me, before AI could connect to Make directly. It started as a TikTok automation, and we spent about a week adapting it for the other platforms. She reported using it for seven or eight months, and along the way I taught her how to use AI on her own. She eventually outgrew the workflow.</p>
+    <p>I built a social media marketing workflow in Make for a friend: she wrote one post, and the automation adapted it and published it across several platforms. I built it step by step with AI guiding me, before AI could connect to Make directly. </p>
     <blockquote>Jon built me a TikTok automation, and we spent about a week adapting it for other platforms. I used it for seven or eight months, and along the way he taught me how to use AI on my own. I eventually outgrew the workflow, but it helped me get started. Now I run a social media marketing agency and manage several mortgage broker accounts, and even helped UWM create their two-day, in-person AI course for loan officers.<cite>— P. Pointer, runs a social media marketing agency</cite></blockquote>
-    <p class="limits"><b>What this shows.</b> I build for handoff: she used it for months, learned to use AI herself, and moved past what I built. <b>What it doesn't show.</b> I don't have a measured figure for the time it saved her, so I'm not claiming one.</p>
+    <p class="limits">I don't have a measured figure for the time it saved her, so I'm not claiming one.</p>
   </div>
 </section>
 
@@ -270,13 +294,13 @@ footer.entry{padding-bottom:6rem}
     <h3>Safe to change</h3>
     <p>New firmware only goes onto the two registered devices: the install tool checks each board's unique chip ID before writing anything, and never wipes saved settings. It's the same least-privilege rule I apply to AI tools, in hardware.</p>
 
-    <h3>Done means working on the device, not just building</h3>
+    <h3>Done means it works on the device</h3>
     <p>A successful build doesn't prove anything about what's on the screen, so nothing counts as done until it's checked on the real devices. My own feedback went straight back into the work: a clipped Back button, faint help text and a battery icon that looked wrong were each logged and addressed in the next version.</p>
 
     <h3>Written down for whoever picks it up next</h3>
     <p>The project has 15 automated test programs and a handoff document written so the next session can continue without anything from memory: what's installed, what's verified, and what still needs checking.</p>
 
-    <p class="limits"><b>What this doesn't show.</b> It's a personal build for my family, not a product for sale. AI wrote the firmware; I set the requirements, made the design decisions and tested it on the devices.</p>
+    <p class="limits">It's a personal build for my family, and it isn't for sale.</p>
   </div>
 </section>
 
@@ -292,15 +316,15 @@ footer.entry{padding-bottom:6rem}
       <li><b>Turn the goal into bounded work.</b> A written task with limits, a budget, and a test that decides when it's done.</li>
       <li><b>Direct the AI; own the result.</b> The AI writes the code. I set the context, the rules and the boundaries.</li>
       <li><b>Check it independently.</b> Judge the exact result against the test, with a separate reviewer where quality matters.</li>
-      <li><b>Measure the real cost.</b> Count retries, corrections and failed work, not just the cheapest request.</li>
-      <li><b>Write it down.</b> Decisions, procedures and handoff notes, so someone else can pick it up without me.</li>
+      <li><b>Measure the real cost.</b> Count the retries, corrections and failed work too.</li>
+      <li><b>Write it down.</b> Decisions, procedures and handoff notes, so someone else can pick it up.</li>
       <li><b>Improve from evidence.</b> Change the method only when the record shows it should change.</li>
     </ol>
     <p style="margin-top:2.4rem">The longer version: <a href="evidence/how-i-work.html">How I Work</a>, these eight lines expanded.</p>
 
     <div class="corrections story">
-      <h3>I give you an honest account, including my mistakes.</h3>
-      <p>When I find an error in my own numbers, I correct it in public and keep the original visible.</p>
+      <h3>I correct my own numbers in public.</h3>
+      <p>When I find an error, the fix goes up next to the original, and the original stays visible.</p>
       <details><summary>The correction</summary>
         <p style="margin:0">An early result read <s>58%</s> <b>42%</b>. Two test runs had shared the AI's memory, which made one look cheaper. I published the correction and changed the runner so runs can't share it.</p>
       </details>
@@ -313,7 +337,7 @@ footer.entry{padding-bottom:6rem}
   <div class="stamp"><b>ENTRY 06</b>Service<br>U.S. Army<br>Iraq · Kuwait</div>
   <div>
     <h2>The Army-to-AI table, explained.</h2>
-    <p>Each row of the table on the front page, with the story behind it.</p>
+    <p>The stories behind the table on the front page, and the years around them.</p>
 
     <div class="story">
       <p class="era">Iraq · 2004–05</p>
@@ -329,13 +353,13 @@ footer.entry{padding-bottom:6rem}
       <h3>No single point of failure</h3>
       <p>As the unit's only radio operator, I trained an authorized backup so the radios never depended on me alone.</p>
       <details><summary>The story</summary>
-        <p>Every week the line formed at 5 a.m. so I could load encryption into everyone's radios before I headed out, and I briefed the lieutenant colonel of the infantry battalion we were attached to. Because I couldn't always be there, I got a cleared soldier authorized as my backup, set her up with secure storage, and showed her how to run the system without me. I went from private first class to sergeant in a year.</p>
+        <p>Every week the line formed at 5 a.m. so I could load encryption into everyone's radios before I headed out, and I briefed the lieutenant colonel of the infantry battalion we were attached to. Because I couldn't always be there, I got a cleared soldier authorized as my backup, set her up with secure storage, and showed her how to run the system on her own. I went from private first class to sergeant in a year.</p>
       </details>
     </div>
 
     <div class="story">
       <p class="era">Kuwait · 2010–11</p>
-      <h3>Tracking AI usage</h3>
+      <h3>Keeps automations monitored</h3>
       <p>As a sergeant, I led an eight-person section running the systems that tracked our trucks during the drawdown from Iraq.</p>
       <details><summary>The story</summary>
         <p>Our transportation unit moved equipment out of Iraq. We ran RFID readers at sites across the route, so we knew roughly where every vehicle was. Think UPS, somewhere far more volatile. We kept those systems running and troubleshot the network segments we shared with other units' communications sections. Measuring where expensive things go, and keeping the tracking itself reliable, is what Token Tracker does for AI usage.</p>
@@ -354,8 +378,8 @@ footer.entry{padding-bottom:6rem}
 
     <div class="story">
       <p class="era">New York · 2005–2010</p>
-      <h3>Talks to executives</h3>
-      <p>Sheikhs through an interpreter, a battalion commander before I'd made sergeant, then years in customer-facing jobs.</p>
+      <h3>Customer-facing work</h3>
+      <p>Between Reserve deployments I worked customer-facing jobs in New York.</p>
       <details><summary>The story</summary>
         <p>From 2005 to 2010, between Reserve deployments, I worked in aviation tourism sales, as a residential concierge, and as a bank teller in New York.</p>
       </details>
@@ -383,7 +407,7 @@ footer.entry{padding-bottom:6rem}
 <footer class="entry" id="contact" data-read>
   <div class="stamp"><b>END OF LOG</b>status: available<br>Queens, New York · remote</div>
   <div>
-    <h2>Let's talk.</h2>
+    <h2>How to reach me.</h2>
     <p class="lede">I'm looking for remote AI implementation and automation work, where setting things up carefully, testing them honestly and writing them down matters.</p>
     <p class="contact"><a href="mailto:jserrano1130@gmail.com">jserrano1130@gmail.com</a><a href="tel:+19297200186">929-720-0186</a><a href="https://github.com/JonBold11">github</a></p>
   </div>
@@ -439,9 +463,9 @@ addEventListener('scroll',meter,{passive:true}); meter();
 </script>
 <!-- concierge:body -->
 <script data-concierge-keep>window.__cPage && window.__cPage.end();</script>
-<style data-concierge-keep>.concierge-book{position:fixed;left:16px;bottom:16px;z-index:9999}@media (max-width:640px){.concierge-book{bottom:104px}}</style>
+<style data-concierge-keep>body{padding-bottom:6rem}.concierge-book{position:fixed;left:16px;bottom:16px;z-index:9999}.concierge-book a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#16181A;color:#F2EEE5;border-radius:3px;text-decoration:none;font:600 15px/1 "Public Sans",system-ui,sans-serif}.concierge-book a:hover{background:#B33B0A}@media (max-width:640px){body{padding-bottom:0}.concierge-book{position:static;padding:1.5rem 1.5rem 7rem}}</style>
 <div data-concierge-keep class="concierge-book">
-  <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener" style="display:inline-block;background:#1f1d1a;color:#fff;padding:11px 16px;border-radius:999px;text-decoration:none;font:600 14px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2)">Book a call</a>
+  <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener" >Book a call</a>
 </div>
 <elevenlabs-convai agent-id="agent_7401m8x4jc7ke9eaw2n2j4k00kg9"></elevenlabs-convai>
 <script data-concierge-keep src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>

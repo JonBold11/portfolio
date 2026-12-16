@@ -26,10 +26,6 @@
   <h1>How I work, written down.</h1>
   <p class="bridge">The <a href="../#sops">full log</a> lists eight lines. This page expands each one.</p>
   <nav class="cmds"><a href="#lines">the eight lines</a><a href="#measuring">measuring a change</a><a href="#limits">limits</a></nav>
-  <div class="shows">
-    <p class="k">What this shows an employer</p>
-    <p>I work from written procedures, so someone else can check my work, pick it up, and continue it without me.</p>
-  </div>
 </header>
 
 <!-- THE EIGHT LINES -->
@@ -37,55 +33,52 @@
   <div class="stamp"><b>PART 01</b>The method<br>every project</div>
   <div>
     <h2>The eight lines, expanded.</h2>
-    <p class="sub muted">Each longer version is quoted from my working guide.</p>
+    <p class="sub muted">My working guide is longer than this. Here is what each line means day to day.</p>
     <ol class="loop">
       <li><b>Define done first.</b> What the result must be, what it must not break, and what waits for later.
-        <details class="more"><summary>The longer version</summary>
-          <p>I start with the experience or outcome I want to achieve, the current state, and the gap between them. I make the definition of done explicit, including what this stage must deliver, what is deferred, and which existing behavior must be preserved. Assumptions, unresolved questions, and exclusions belong in the project record so they can be examined before they become implementation decisions.</p>
+        <details class="more"><summary>What it means in practice</summary>
+          <p>Before any work starts, I write down what finished looks like, what must keep working, and what I'm leaving for later. Open questions go in the project notes, so they get answered on purpose instead of by accident.</p>
           <p class="fine">In practice → <a href="token-tracker.html#method">the bar I set before the first Token Tracker run</a></p>
         </details>
       </li>
       <li><b>Reuse before building.</b> Compare the tools that already exist, and pick the smallest one that does the job.
-        <details class="more"><summary>The longer version</summary>
-          <p>I look at existing tools, components, and approaches before adding new machinery. For a significant choice, I compare credible options, record why I selected one, and choose the smallest approach that satisfies the requirements. I check compatibility, supported versions, maintenance burden, and room for growth. A newer dependency or stronger model earns its place through the needs of the task; an approved deferral needs a recorded reason.</p>
+        <details class="more"><summary>What it means in practice</summary>
+          <p>I check what already exists before I build anything. For a big choice, I compare a few options, pick the smallest one that does the job, and write down why. A newer tool or a stronger model has to earn its place.</p>
         </details>
       </li>
       <li><b>Turn the goal into bounded work.</b> A written task with limits, a budget, and a test that decides when it's done.
-        <details class="more"><summary>The longer version</summary>
-          <p>Before implementation, I define the deliverable, allowed changes, protected work, and acceptance criteria. The assignment identifies relevant checkpoints, resource limits, repair allowance, and stop conditions. For systems with lifecycle or failure risks, I spell out ownership, ordering, cancellation, reentry, partial output, recovery, and what counts as success. This gives both the implementer and the evaluator a clear contract.</p>
+        <details class="more"><summary>What it means in practice</summary>
+          <p>Every task gets a written work order: what to deliver, which files it may touch, what's off limits, the token budget, and the test that decides when it's done. If something can fail halfway, the work order says what happens then. The AI and the reviewer both work from the same page.</p>
           <p class="fine">In practice → <a href="token-tracker.html#method">the work order every Token Tracker task starts from</a></p>
         </details>
       </li>
       <li><b>Direct the AI; own the result.</b> The AI writes the code. I set the context, the rules and the boundaries.
-        <details class="more"><summary>The longer version</summary>
-          <p>I give an assistant enough context to do the assigned work and keep the task connected to the project's architecture and constraints. I distinguish the requested model and settings from what the runtime actually reports. Existing authority and still-valid context can be referenced rather than repeatedly copied; changed requirements and consequential constraints need to be explicit.</p>
-          <p>I look for readable code with clear ownership and a comprehensible normal path. Explanations should capture non-obvious reasoning and necessary failure handling. Working behavior is preserved unless the task authorizes changing it. Rewrites and extra abstractions need a concrete reason.</p>
+        <details class="more"><summary>What it means in practice</summary>
+          <p>I give the AI the context it needs for the task and no more, and I check which settings it really ran with. I want code someone else can read. If it works, it stays as it is unless the task says to change it.</p>
           <p class="fine">In practice → <a href="token-tracker.html#code">the access rules the AI runs under</a></p>
         </details>
       </li>
       <li><b>Check it independently.</b> Judge the exact result against the test, with a separate reviewer where quality matters.
-        <details class="more"><summary>The longer version</summary>
-          <p>I judge the deliverable against the agreed acceptance criteria and the exact candidate that was produced. Where independent acceptance is assigned, a fresh evaluator checks that candidate while its writer is idle. Evaluation findings, acceptance decisions, and permission to publish are recorded separately.</p>
-          <p>Evidence can include tests, command output, logs, screenshots, or device observations. I record Pass, Fail, Pending, or Blocked and keep unvalidated paths visible. I reuse evidence only when its candidate, environment, and assumptions still apply, and run fresh checks where the acceptance gate requires them. A successful check does not erase a failed requirement. Where quality is judged by a person or a separate reviewer, the judgment comes before the reviewer sees what each option cost.</p>
+        <details class="more"><summary>What it means in practice</summary>
+          <p>I judge the exact result against the test we agreed on. Where quality matters, a separate reviewer grades it without knowing which setup made it or what it cost. Every check gets recorded as pass, fail, pending or blocked, and a passing check doesn't cancel a requirement that failed.</p>
           <p class="fine">In practice → <a href="token-tracker.html#review">the blind review</a></p>
         </details>
       </li>
-      <li><b>Measure the real cost.</b> Count retries, corrections and failed work, not just the cheapest request.
-        <details class="more"><summary>The longer version</summary>
-          <p>I care about the resources needed to complete a task at acceptable quality: time, model usage, retries, correction effort, and cost. A lower token count or cheaper request is useful only in the context of the outcome. I keep measured, estimated, and unavailable values distinct, and separate API-equivalent value from actual cash charges. Usage and context telemetry inform my judgment; they do not establish semantic quality on their own.</p>
-          <p>A claim that a change saves resources needs a control: the same task, the same check, without the change. It also needs more than one run, because the same task can vary widely from run to run, and an honest account of which part of the change did the work. When a cheaper setup produces weaker work, I pay for the quality and record the trade.</p>
+      <li><b>Measure the real cost.</b> Count the retries, corrections and failed work too.
+        <details class="more"><summary>What it means in practice</summary>
+          <p>The real cost of a task includes the retries and the fixes, so I count those too. A saving only counts if it's measured against a control, the same task without the change, over more than one run. When a cheaper setup does worse work, I pay for the better work and write down why.</p>
           <p class="fine">In practice → <a href="token-tracker.html#results">the results, and what moved the number</a></p>
         </details>
       </li>
-      <li><b>Write it down.</b> Decisions, procedures and handoff notes, so someone else can pick it up without me.
-        <details class="more"><summary>The longer version</summary>
-          <p>I keep enough history for someone to understand what happened and continue without reconstructing the project. That includes the baseline, candidate and evidence identities, decisions and rejected options, original failures and later corrections, known issues, and the next authorized action. The handoff also identifies protected work, active workers, pending approvals, and remaining limits. A new session should not restart completed work or silently turn an old instruction into a new assignment.</p>
+      <li><b>Write it down.</b> Decisions, procedures and handoff notes, so someone else can pick it up.
+        <details class="more"><summary>What it means in practice</summary>
+          <p>I keep enough notes that someone else can pick the project up without starting over: what was decided, what was tried and dropped, what failed, what's still open, and what the next step is. A new session shouldn't redo finished work or mistake an old instruction for a new one.</p>
           <p class="fine">In practice → <a href="token-tracker.html#first-attempt">the handoff note that lost a lesson, and the fix</a></p>
         </details>
       </li>
       <li><b>Improve from evidence.</b> Change the method only when the record shows it should change.
-        <details class="more"><summary>The longer version</summary>
-          <p>I compare expectations with what actually happened: which choices helped, where correction was needed, and whether a warning or constraint was useful. Project-specific decisions stay with the project. A lesson becomes shared guidance through an explicit, versioned update after comparison with the existing rules. Repeated evidence can justify a broader conclusion; a single successful run remains a bounded observation. When I find an error in a figure I have already reported, I correct it openly and keep the correction in the record.</p>
+        <details class="more"><summary>What it means in practice</summary>
+          <p>After a project, I compare what I expected with what happened. A lesson becomes part of my guide only after it holds up more than once; one good run is just one good run. When a number I've already published turns out wrong, I correct it in the open.</p>
           <p class="fine">In practice → <a href="token-tracker.html#correction">the number I corrected</a></p>
         </details>
       </li>
@@ -102,9 +95,9 @@
     <details class="more"><summary>Measuring whether a change helps</summary>
       <ul class="plain">
         <li><b>Declare the bar before running.</b> A result that misses it is recorded as a miss, even if it is an improvement.</li>
-        <li><b>Compare against a control:</b> the same task, the same starting point and the same acceptance check, without the change. A smaller number with no control is an observation, not a saving.</li>
+        <li><b>Compare against a control:</b> the same task, the same starting point and the same acceptance check, without the change. A smaller number with no control is only an observation.</li>
         <li><b>Isolate the runs.</b> Use fresh, disposable copies of the work, and make sure no state carries between runs that could favor one side, such as a shared cache. Confirm the real project is unchanged before and after.</li>
-        <li><b>Judge quality before revealing cost.</b> A reviewer who grades the work should not know which setup produced it or what it cost. Passing the same check is the floor, not the whole judgment of quality.</li>
+        <li><b>Judge quality before revealing cost.</b> A reviewer who grades the work should not know which setup produced it or what it cost. Passing the same check is only the minimum.</li>
         <li><b>Run more than once.</b> Measure how much the same task varies from run to run before trusting a difference; do not assume a noise level.</li>
         <li><b>Attribute honestly.</b> When several changes are combined, test them separately where practical, and say which one did most of the work, even when it is a setting rather than the method.</li>
         <li><b>Trade openly.</b> When a cheaper setup produces weaker work, prefer the quality, and record what the trade cost.</li>
@@ -119,11 +112,11 @@
 <section class="entry" id="limits">
   <div class="stamp"><b>PART 03</b>Limits</div>
   <div>
-    <h2>What this doesn't show.</h2>
+    <h2>Limits.</h2>
     <ul class="plain">
       <li><b>These are working documents.</b> Some sections of the guide are marked as drafted and not yet enforced, and where a document describes something intended and not yet running, it says so.</li>
       <li><b>A method on paper proves little.</b> The records that show it in use live with each project.</li>
-      <li><b>No tools or vendors are named, on purpose.</b> They change quickly. The method stays the same as the tools change.</li>
+      <li><b>The guide itself names no tools or vendors.</b> They change quickly. The method stays the same as the tools change.</li>
       <li><b>AI is part of how I work.</b> AI assistants contribute research, implementation, analysis and evaluation within my direction. I remain responsible for the result.</li>
     </ul>
     <p class="limits"><b>What is not on this page.</b> The templates behind these lines are coming to this page. The rest of the guide (the full rule pack, the review checklist and the project starter kit) is in a private repository; ask, and I'll walk you through it.</p>
@@ -141,9 +134,9 @@
 </main>
 <!-- concierge:body -->
 <script data-concierge-keep>window.__cPage && window.__cPage.end();</script>
-<style data-concierge-keep>.concierge-book{position:fixed;left:16px;bottom:16px;z-index:9999}@media (max-width:640px){.concierge-book{bottom:104px}}</style>
+<style data-concierge-keep>body{padding-bottom:6rem}.concierge-book{position:fixed;left:16px;bottom:16px;z-index:9999}.concierge-book a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#16181A;color:#F2EEE5;border-radius:3px;text-decoration:none;font:600 15px/1 "Public Sans",system-ui,sans-serif}.concierge-book a:hover{background:#B33B0A}@media (max-width:640px){body{padding-bottom:0}.concierge-book{position:static;padding:1.5rem 1.5rem 7rem}}</style>
 <div data-concierge-keep class="concierge-book">
-  <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener" style="display:inline-block;background:#1f1d1a;color:#fff;padding:11px 16px;border-radius:999px;text-decoration:none;font:600 14px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2)">Book a call</a>
+  <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener" >Book a call</a>
 </div>
 <elevenlabs-convai agent-id="agent_7401m8x4jc7ke9eaw2n2j4k00kg9"></elevenlabs-convai>
 <script data-concierge-keep src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>

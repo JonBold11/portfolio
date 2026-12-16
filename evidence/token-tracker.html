@@ -26,10 +26,6 @@
   <h1>The evaluation behind the 40%.</h1>
   <p class="bridge">The <a href="../#record">full log</a> tells the story. This page is the record: the method, every result, what failed, and what I corrected.</p>
   <nav class="cmds"><a href="#method">method</a><a href="#results">results</a><a href="#first-attempt">the failure</a><a href="#review">blind review</a><a href="#correction">correction</a><a href="#code">code</a><a href="#limits">limits</a></nav>
-  <div class="shows">
-    <p class="k">What this shows an employer</p>
-    <p>I set the bar before running anything, kept the attempt that missed it, had the work graded by a separate AI reviewer that couldn't see what it cost, and corrected my own number when I found an error.</p>
-  </div>
 </header>
 
 <!-- METHOD -->
@@ -159,7 +155,7 @@ When done.</pre>
   <div class="stamp"><b>PART 04</b>Blind review<br>quality before cost</div>
   <div>
     <h2>Graded by a reviewer that couldn't see the cost.</h2>
-    <p class="lede">Passing the check is the floor, not the verdict. A separate AI reviewer graded each result against its task. It didn't know which setup produced each result, and it saw no token counts.</p>
+    <p class="lede">Passing the check is only the minimum. A separate AI reviewer graded each result against its task. It didn't know which setup produced each result, and it saw no token counts.</p>
     <p>The lean setup reached 51.2%. The review showed what that cost: across a five-task sequence it wrote less thorough tests than my first method at the higher effort on four of five tasks. Every file still passed.</p>
     <p>So I added coverage rules: list every case the task names, write at least one test for each, and pin the exact reason for every rejection. On the three tasks I tested them on, they cost about 20% more tokens and closed the gap on two tasks and partly on the third. I made them the default. That costs more tokens: today's figure is 40.7%, not 51.2%. It was the right trade.</p>
 
@@ -257,14 +253,13 @@ runlog.append(cfg.runlog, line, run_id)
 <section class="entry" id="limits">
   <div class="stamp"><b>PART 07</b>Limits</div>
   <div>
-    <h2>What this doesn't show.</h2>
+    <h2>Limits.</h2>
     <ul class="plain">
       <li><b>Tokens, not dollars.</b> The work ran on a subscription.</li>
       <li><b>A small sample.</b> Three test-writing tasks from one project. Today's setup ran twice per task; the control ran once.</li>
       <li><b>Runs vary.</b> One task moved 29% between two runs. Two runs are not enough to pin it down.</li>
       <li><b>Most of the saving is a setting.</b> At the same effort, my method adds about 13%.</li>
       <li><b>One AI reviewer per round.</b></li>
-      <li><b>AI wrote the code.</b> My part was the problem, the rules, the tests, and deciding what to keep.</li>
     </ul>
     <p class="limits"><b>What is not on this page.</b> The session recordings, the prompts and the tests the AI wrote stay private, because they contain the app's source. App identifiers and file paths are left out. Every number is unchanged. The complete write-ups and the runner's source are in a private repository; ask, and I'll walk you through them.</p>
     <div class="links"><a href="../#record">back to the full log</a><a href="how-i-work.html">how I work</a></div>
@@ -280,9 +275,9 @@ runlog.append(cfg.runlog, line, run_id)
 </main>
 <!-- concierge:body -->
 <script data-concierge-keep>window.__cPage && window.__cPage.end();</script>
-<style data-concierge-keep>.concierge-book{position:fixed;left:16px;bottom:16px;z-index:9999}@media (max-width:640px){.concierge-book{bottom:104px}}</style>
+<style data-concierge-keep>body{padding-bottom:6rem}.concierge-book{position:fixed;left:16px;bottom:16px;z-index:9999}.concierge-book a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#16181A;color:#F2EEE5;border-radius:3px;text-decoration:none;font:600 15px/1 "Public Sans",system-ui,sans-serif}.concierge-book a:hover{background:#B33B0A}@media (max-width:640px){body{padding-bottom:0}.concierge-book{position:static;padding:1.5rem 1.5rem 7rem}}</style>
 <div data-concierge-keep class="concierge-book">
-  <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener" style="display:inline-block;background:#1f1d1a;color:#fff;padding:11px 16px;border-radius:999px;text-decoration:none;font:600 14px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2)">Book a call</a>
+  <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener" >Book a call</a>
 </div>
 <elevenlabs-convai agent-id="agent_7401m8x4jc7ke9eaw2n2j4k00kg9"></elevenlabs-convai>
 <script data-concierge-keep src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>

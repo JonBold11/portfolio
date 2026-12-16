@@ -1,7 +1,7 @@
 /* Evidence pages (layer 3). Same palette, type and layout as the full log (../index.html). */
 :root{
-  --paper:#F2EEE5; --paper-2:#E9E3D6; --ink:#16181A; --ink-2:#45474A; --ink-3:#6B6A66;
-  --rule:#CFC7B6; --signal:#C4410C; --neutral:#827D74; --signal-wash:#F6DCCB;
+  --paper:#F2EEE5; --paper-2:#E9E3D6; --ink:#16181A; --ink-2:#45474A; --ink-3:#62615D;
+  --rule:#CFC7B6; --signal:#B33B0A; --neutral:#827D74; --signal-wash:#F6DCCB;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --serif:"Fraunces",Georgia,serif;
   --sans:"Public Sans",system-ui,sans-serif;
@@ -29,7 +29,7 @@ a:hover{color:var(--signal)}
 .entry > div{min-width:0}
 .stamp{font:400 .72rem/1.5 var(--mono);color:var(--ink-3);letter-spacing:.03em;padding-top:.5rem;position:relative}
 .stamp b{display:block;color:var(--ink);font-weight:500;font-size:.8rem;letter-spacing:.08em}
-.stamp .tag{display:inline-block;margin-top:.6rem;padding:.1rem .4rem;border:1px solid currentColor;border-radius:2px}
+.stamp .tag{display:table;margin-top:.6rem;padding:.1rem .4rem;border:1px solid currentColor;border-radius:2px}
 .stamp .tag.fail{color:var(--signal)}
 @media (min-width:900px){.stamp{position:sticky;top:4rem;align-self:start}}
 
@@ -140,3 +140,27 @@ footer.entry{padding-bottom:6rem}
   table.data.wide th,table.data.wide td{padding-right:.4rem}
   table.data.wide .n{font-size:.7rem}
 }
+
+/* Cinematic D: shared inner-page presentation. */
+:root {
+  color-scheme:dark;
+  --paper:#111411;--paper-2:#1b211c;--ink:#f4efe3;--ink-2:#c7d1c6;--ink-3:#aebcaf;
+  --rule:#414b42;--signal:#b2f6da;--neutral:#8a9b8b;--signal-wash:#304c3a;
+  --forest:#85bb8b;--warning:#ff6773;
+}
+body {
+  background-image:linear-gradient(rgba(133,187,139,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(133,187,139,.035) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.bar,.meter{background:rgba(17,20,17,.95)}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em}
+h1 em,.stamp b,.hero .line span,.depth b{color:var(--forest)}
+a,.bar a,.skip a,.links a{color:var(--signal)}
+a:hover,.bar a:hover,.links a:hover{color:var(--ink)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.chart,.shows,.corrections,pre{background-color:var(--paper-2);border-color:var(--rule);border-radius:.65rem}
+pre{font-size:.8rem;max-width:100%}
+pre .c{color:#acbcad}
+.stamp .tag.fail,table.data tr.miss .n.r,.row.miss .lbl,.row.miss .n{color:var(--warning)}
+::selection{color:var(--ink)}
